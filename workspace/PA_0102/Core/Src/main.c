@@ -100,7 +100,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	HAL_GPIO_TogglePin (GPIOA, GPIO_PIN_5);
+	int state_btn =HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13);
+	if (state_btn != 0)
+	{
+		HAL_GPIO_TogglePin (GPIOA, GPIO_PIN_5);
+	}
 	HAL_Delay (100);   /* Insert delay 100 ms */
   }
   /* USER CODE END 3 */
