@@ -69,7 +69,7 @@ Wahr
 
 **a) Skizzieren Sie den zeitlichen Verlauf des Signals am TXD-Anschluss des Controllers. Verwenden Sie für die Nutzdaten den Wert 0x35 (binär: 0011 0101).** 
 
-![[uart.drawio.png]]
+![](uart.drawio.png)
 
 ---
 
