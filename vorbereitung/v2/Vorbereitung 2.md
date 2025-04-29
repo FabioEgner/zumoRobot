@@ -76,5 +76,7 @@ Wahr
 **b) Wie hoch ist die maximal erzielbare Netto-Datenrate (Daten-Bytes pro Sekunde)?**
 
 Da die Baudrate 9600 Bits/s beträgt, aber in einem Frame nur  $\frac {Datenbits}{Gesamtbits} = \frac{8} {10}$ der Bits Daten sind kann man mit:
+
 $$\frac {8}  {10} \times 9600 Bits / s = 7680Bits/s$$ In Bytes:
+
 $$\frac {7680Bits/s}{8Bit} =960 Bytes$$
