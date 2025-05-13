@@ -1,0 +1,10 @@
+16:50:01 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-size  PA_0402.elf 
+   text	   data	    bss	    dec	    hex	filename
+  25760	    468	   2052	  28280	   6e78	PA_0402.elf
+Finished building: default.size.stdout
+ 
+
+16:50:01 Build Finished. 0 errors, 0 warnings. (took 76ms)
+
