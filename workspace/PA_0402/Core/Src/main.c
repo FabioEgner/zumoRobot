@@ -15,6 +15,7 @@
   *
   ******************************************************************************
   */
+#include <stdio.h>
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
@@ -107,7 +108,10 @@ int main(void)
 	          HAL_ADC_PollForConversion(&hadc1, 1);
 	         // Read The ADC Conversion Result & Map It To PWM DutyCycle
 	          AD_RES = HAL_ADC_GetValue(&hadc1);
-	          //printf("%f\r\n", ((AD_RES/4095)-1));
+	          float poti_scaler = (float) AD_RES;
+	          poti_scaler = (poti_scaler / 2047.5)-1;
+	          printf("AD RES:%d\r\n", AD_RES);
+	          printf("%f\r\n", poti_scaler);
 	          HAL_Delay(100);
     /* USER CODE END WHILE */
 

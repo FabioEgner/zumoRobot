@@ -58,3 +58,250 @@ arm-none-eabi-size  PA_0402.elf
   25760	    468	   2052	  28280	   6e78	PA_0402.elf
 Finished building: default.size.stdout
  
+09:34:43 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:97:12: warning: variable 'AD_RES' set but not used [-Wunused-but-set-variable]
+   97 |   uint16_t AD_RES = 0;
+      |            ^~~~~~
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  25760	    468	   2052	  28280	   6e78	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:36:47 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-size  PA_0402.elf 
+   text	   data	    bss	    dec	    hex	filename
+  25760	    468	   2052	  28280	   6e78	PA_0402.elf
+Finished building: default.size.stdout
+ 
+09:37:28 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:110:19: warning: implicit declaration of function 'printf' [-Wimplicit-function-declaration]
+  110 |                   printf("%f\r\n", ((AD_RES/4095)-1));
+      |                   ^~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'printf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:110:19: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
+  110 |                   printf("%f\r\n", ((AD_RES/4095)-1));
+      |                   ^~~~~~
+../Core/Src/main.c:110:19: note: include '<stdio.h>' or provide a declaration of 'printf'
+../Core/Src/main.c:110:28: warning: format '%f' expects argument of type 'double', but argument 2 has type 'int' [-Wformat=]
+  110 |                   printf("%f\r\n", ((AD_RES/4095)-1));
+      |                           ~^       ~~~~~~~~~~~~~~~~~
+      |                            |                     |
+      |                            double                int
+      |                           %d
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  25844	    468	   2052	  28364	   6ecc	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:38:27 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:110:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  110 |                   sprintf("%f\r\n", ((AD_RES/4095)-1));
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:110:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  110 |                   sprintf("%f\r\n", ((AD_RES/4095)-1));
+      |                   ^~~~~~~
+../Core/Src/main.c:110:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:110:51: warning: passing argument 2 of 'sprintf' makes pointer from integer without a cast [-Wint-conversion]
+  110 |                   sprintf("%f\r\n", ((AD_RES/4095)-1));
+      |                                     ~~~~~~~~~~~~~~^~~
+      |                                                   |
+      |                                                   int
+../Core/Src/main.c:110:51: note: expected 'const char *' but argument is of type 'int'
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  26720	    468	   2052	  29240	   7238	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:38:48 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-size  PA_0402.elf 
+   text	   data	    bss	    dec	    hex	filename
+  26720	    468	   2052	  29240	   7238	PA_0402.elf
+Finished building: default.size.stdout
+ 
+09:39:12 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:110:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  110 |                   sprintf("abc\r\n", ((AD_RES/4095)-1));
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:110:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  110 |                   sprintf("abc\r\n", ((AD_RES/4095)-1));
+      |                   ^~~~~~~
+../Core/Src/main.c:110:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:110:52: warning: passing argument 2 of 'sprintf' makes pointer from integer without a cast [-Wint-conversion]
+  110 |                   sprintf("abc\r\n", ((AD_RES/4095)-1));
+      |                                      ~~~~~~~~~~~~~~^~~
+      |                                                    |
+      |                                                    int
+../Core/Src/main.c:110:52: note: expected 'const char *' but argument is of type 'int'
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  26720	    468	   2052	  29240	   7238	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:41:34 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:111:19: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  111 |                   sprintf("%f\r\n", poti_scaler);
+      |                   ^~~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:111:19: warning: incompatible implicit declaration of built-in function 'sprintf' [-Wbuiltin-declaration-mismatch]
+  111 |                   sprintf("%f\r\n", poti_scaler);
+      |                   ^~~~~~~
+../Core/Src/main.c:111:19: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+../Core/Src/main.c:111:37: error: incompatible type for argument 2 of 'sprintf'
+  111 |                   sprintf("%f\r\n", poti_scaler);
+      |                                     ^~~~~~~~~~~
+      |                                     |
+      |                                     float
+../Core/Src/main.c:111:37: note: expected 'const char *' but argument is of type 'float'
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j24 all" terminated with exit code 2. Build might be incomplete.
+09:41:50 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:111:19: warning: implicit declaration of function 'printf' [-Wimplicit-function-declaration]
+  111 |                   printf("%f\r\n", poti_scaler);
+      |                   ^~~~~~
+../Core/Src/main.c:21:1: note: include '<stdio.h>' or provide a declaration of 'printf'
+   20 | #include "main.h"
+  +++ |+#include <stdio.h>
+   21 | 
+../Core/Src/main.c:111:19: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
+  111 |                   printf("%f\r\n", poti_scaler);
+      |                   ^~~~~~
+../Core/Src/main.c:111:19: note: include '<stdio.h>' or provide a declaration of 'printf'
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  25868	    468	   2052	  28388	   6ee4	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:43:29 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  25868	    468	   2052	  28388	   6ee4	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:47:00 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  25868	    468	   2052	  28388	   6ee4	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:55:43 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  25892	    468	   2052	  28412	   6efc	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+09:58:33 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  25892	    468	   2052	  28412	   6efc	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+10:00:53 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  26108	    468	   2052	  28628	   6fd4	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
