@@ -1,0 +1,16 @@
+#include "motor_control.h"
+uint16_t ten_percent = 65535/5;
+uint16_t percentage = 0;
+void set_motor_speed(TIM_TypeDef* tim_right, TIM_TypeDef* tim_left,uint8_t motor, uint16_t percentage) // motor = 1, is motor on right side
+{
+	if (motor)
+	{
+		tim_right->CCR1 = percentage *0.8;
+	}
+	else  if(!motor)
+	{
+		tim_left->CCR1 = percentage;
+	}
+}
+
+uint

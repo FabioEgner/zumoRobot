@@ -1,0 +1,8 @@
+#ifndef motor_control_h
+#define motor_control_h
+
+void set_motor_speed(TIM_TypeDef* tim, uint16_t percentage)
+{
+	tim->CCER = percentage;
+}
+#endif
