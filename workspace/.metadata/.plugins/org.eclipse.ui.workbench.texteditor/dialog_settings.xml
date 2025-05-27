@@ -3,6 +3,11 @@
 	<item key="hasShownOverlayPopupBefore" value="true"/>
 	<item key="replaceBarOpen" value="false"/>
 	<list key="searchhistory">
+		<item value="systick"/>
+		<item value="tick"/>
+		<item value="percentage"/>
+		<item value="tim15"/>
+		<item value="timedef"/>
 		<item value="htim"/>
 		<item value="define"/>
 		<item value="gpio"/>
@@ -13,7 +18,5 @@
 		<item value="pfp"/>
 		<item value="tim2"/>
 		<item value="16"/>
-		<item value="tim16"/>
-		<item value="user code"/>
 	</list>
 </section>
