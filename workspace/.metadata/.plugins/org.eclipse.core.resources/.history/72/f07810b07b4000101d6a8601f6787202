@@ -1,0 +1,19 @@
+#ifndef motor_control_h
+#define motor_control_h
+#include <stdint.h>
+#include <stdio.h>
+#include "stm32h743xx.h"
+#include "stm32h7xx_hal.h"
+#include "main.h"
+#include "stm32h7xx_hal_gpio.h"
+
+typedef enum
+{
+	set_input;
+	set_output;
+};
+
+void read_lineSensor();
+void set_lineSensors(uint8_t set_in);
+
+#endif

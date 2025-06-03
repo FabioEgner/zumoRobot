@@ -61,6 +61,18 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define DIR_R_Pin GPIO_PIN_3
 #define DIR_R_GPIO_Port GPIOE
+#define LineSensor5_Pin GPIO_PIN_4
+#define LineSensor5_GPIO_Port GPIOC
+#define LineSensor3_Pin GPIO_PIN_2
+#define LineSensor3_GPIO_Port GPIOB
+#define LineSensor1_Pin GPIO_PIN_8
+#define LineSensor1_GPIO_Port GPIOE
+#define LineSensor2_Pin GPIO_PIN_10
+#define LineSensor2_GPIO_Port GPIOE
+#define LineSensor4_Pin GPIO_PIN_12
+#define LineSensor4_GPIO_Port GPIOE
+#define LineEmitt_Pin GPIO_PIN_6
+#define LineEmitt_GPIO_Port GPIOC
 #define LED2_Pin GPIO_PIN_9
 #define LED2_GPIO_Port GPIOC
 #define LED1_Pin GPIO_PIN_10

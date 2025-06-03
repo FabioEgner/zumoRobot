@@ -1,0 +1,23 @@
+#ifndef line_detect_h
+#define line_detect_h
+#include <stdint.h>
+#include <stdio.h>
+#include "stm32h743xx.h"
+#include "stm32h7xx_hal.h"
+#include "main.h"
+#include "stm32h7xx_hal_gpio.h"
+
+const uint8_t LEN_LINE_SENS = 5;
+LINE_SENS_PIN_ARR[5] ={LineSensor1_Pin, LineSensor2_Pin, LineSensor3_Pin, LineSensor4_Pin, LineSensor5_Pin};
+LINE_SENS_PORT_ARR[LEN_LINE_SENS] = {LineSensor1_GPIO_Port, LineSensor2_GPIO_Port, LineSensor3_GPIO_Port, LineSensor4_GPIO_Port, LineSensor5_GPIO_Port};
+
+typedef enum
+{
+	INPUT,
+	OUTPUT
+}Gpio_in_out;
+
+void read_lineSensor();
+void set_lineSensors(Gpio_in_out set_Gpio);
+
+#endif

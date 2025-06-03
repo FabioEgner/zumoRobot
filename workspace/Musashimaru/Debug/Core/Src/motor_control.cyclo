@@ -1,2 +1,2 @@
 ../Core/Src/motor_control.c:3:6:set_motor_speed	3
-../Core/Src/motor_control.c:18:6:motor_div	1
+../Core/Src/motor_control.c:16:10:motor_div	1

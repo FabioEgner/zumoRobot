@@ -13,12 +13,12 @@ void set_motor_speed(TIM_TypeDef* tim_right, TIM_TypeDef* tim_left,uint8_t motor
 }
 
 
-//ten_percent = 65535/5;
-//percentage = 0;
-void motor_div()
+uint32_t motor_div()
 	{
-	uint32_t div = ((TIM1->CNT)>>2); //- ((TIM3->CNT)>>2);
-	printf("div %d \r\n", div);
+	uint32_t div = ((TIM1->CNT)>>2) - ((TIM3->CNT)>>2);
 	TIM1->CNT = 0;
 	TIM3->CNT = 0;
+	return div;
 	}
+
+

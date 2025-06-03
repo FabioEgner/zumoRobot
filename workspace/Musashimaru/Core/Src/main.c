@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "motor_control.h"
+#include "line_detect.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -72,6 +73,8 @@ static void MX_TIM2_Init(void);
 /* USER CODE BEGIN 0 */
 uint16_t twenty_percent = 65535/5;
 uint16_t percentage = 0;
+
+
 /* USER CODE END 0 */
 
 /**
@@ -123,27 +126,46 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim2);
   uint8_t motor_left = 0;
   uint8_t motor_right =1;
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
+  GPIO_PinState lineSensor[5] = {0};
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  uint32_t div_buffer[100] = {0};
   while (1)
   {
-
 	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
 	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
-	  //printf("percentage: %d \r\n", percentage);
-	  //uint32_t div = motor_div();
-	  //printf("div %d \r\n", div);
+	  set_lineSensors(OUTPUT);
+	  //HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_SET);
+	  HAL_Delay(1000);
+	  set_lineSensors(INPUT);
+	  GPIO_PinState lineSensor[5] = {HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin), HAL_GPIO_ReadPin(GPIOE, LineSensor2_Pin), HAL_GPIO_ReadPin(GPIOB, LineSensor3_Pin), HAL_GPIO_ReadPin(GPIOE, LineSensor4_Pin), HAL_GPIO_ReadPin(GPIOC, LineSensor5_Pin)};
+	  //GPIO_PinState lineSensor = HAL_GPIO_ReadPin(GPIOE, 10);
+		  for (int8_t i = 0; i<= 5; i++ )
+		  {
+			  if (lineSensor[i] == GPIO_PIN_SET)
+			  {
+				  printf("%d loaded \r\n",i+1);
 
-	  //printf("Encoder %d \r\n", ((TIM3->CNT)>>2));
-	  HAL_Delay(500);
+			  }
+			  else
+			  {
+				  printf("%d empty \r\n",i+1);
+			  }
+		  }
+		  printf("left loop\r\n");
+
+	  //printf("average:%d\r\n",average);
 
 
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-  }HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_9);
+  }
+
   /* USER CODE END 3 */
 }
 
@@ -337,7 +359,6 @@ static void MX_TIM3_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN TIM3_Init 2 */
-
   /* USER CODE END TIM3_Init 2 */
 
 }
@@ -521,15 +542,15 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOE_CLK_ENABLE();
   __HAL_RCC_GPIOH_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(DIR_R_GPIO_Port, DIR_R_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, LineEmitt_Pin|LED2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
@@ -541,12 +562,30 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(DIR_R_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : LED2_Pin */
-  GPIO_InitStruct.Pin = LED2_Pin;
+  /*Configure GPIO pin : LineSensor5_Pin */
+  GPIO_InitStruct.Pin = LineSensor5_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(LineSensor5_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : LineSensor3_Pin */
+  GPIO_InitStruct.Pin = LineSensor3_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(LineSensor3_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : LineSensor1_Pin LineSensor2_Pin LineSensor4_Pin */
+  GPIO_InitStruct.Pin = LineSensor1_Pin|LineSensor2_Pin|LineSensor4_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : LineEmitt_Pin LED2_Pin */
+  GPIO_InitStruct.Pin = LineEmitt_Pin|LED2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LED2_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /*Configure GPIO pin : LED1_Pin */
   GPIO_InitStruct.Pin = LED1_Pin;
@@ -574,6 +613,22 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+void average_div(uint32_t div_buffer[])
+  {
+	  for (uint8_t i = 0; i<=100; i++)
+	  {
+		  div_buffer[i] = motor_div();
+		  HAL_Delay(10);
+	  }
+	  uint32_t average = 0;
+	  for (uint8_t i = 0; i<=100; i++)
+	  {
+		  average += div_buffer[i];
+	  }
+	  printf("average: %d \r\n", average);
+  }
+
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
 	if(GPIO_Pin == GPIO_PIN_0)
@@ -599,13 +654,12 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	}
 
 }
-
+/* timer interrupt
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 {
 	motor_div();
-	printf("timer");
 }
-
+*/
 
 PUTCHAR_PROTOTYPE
 {

@@ -1,0 +1,55 @@
+#include "line_detect.h"
+
+//basic template GPIO line sensor out
+GPIO_InitTypeDef GPIO_Init_Line_detect_out =
+{
+	-1,// before using set to right pin
+	PIO_MODE_OUTPUT_PP,
+	GPIO_NOPULL,
+	GPIO_SPEED_FREQ_LOW
+};
+
+//basic template GPIO line sensor
+GPIO_InitTypeDef GPIO_Init_Line_detect_in =
+{
+	-1,// before using set to right pin
+	GPIO_MODE_INPUT,
+	GPIO_PULLDOWN
+};
+
+
+void set_lineSensors(uint8_t set_in)
+{
+	GPIO_InitTypeDef GPIO_Init_Line_detect;
+	if(set_in == 1)
+	{
+		GPIO_Init_Line_detect = GPIO_Init_Line_detect_in;
+	}
+	else
+	{
+		GPIO_Init_Line_detect = GPIO_Init_Line_detect_out;
+	}
+	GPIO_Init_Line_detect.Pin = LineSensor1_Pin;
+	HAL_GPIO_Init(LineSensor1_GPIO_Port, &GPIO_Init_Line_detect);
+	GPIO_Init_Line_detect.Pin = LineSensor2_Pin;
+	HAL_GPIO_Init(LineSensor2_GPIO_Port, &GPIO_Init_Line_detect);
+	GPIO_Init_Line_detect.Pin = LineSensor3_Pin;
+	HAL_GPIO_Init(LineSensor3_GPIO_Port, &GPIO_Init_Line_detect);
+	GPIO_Init_Line_detect.Pin = LineSensor4_Pin;
+	HAL_GPIO_Init(LineSensor4_GPIO_Port, &GPIO_Init_Line_detect);
+	GPIO_Init_Line_detect.Pin = LineSensor5_Pin;
+	HAL_GPIO_Init(LineSensor5_GPIO_Port, &GPIO_Init_Line_detect);
+}
+
+void charge_line_cap()
+{
+
+	for (uint16_t i = 0; i <= 5; i++)
+	{
+	}
+}
+
+void read_lineSensor()
+{
+	GPIO_PinState lineSensor[] = {HAL_GPIO_ReadPin(GPIOE, 8), HAL_GPIO_ReadPin(GPIOE, 10), HAL_GPIO_ReadPin(GPIOB, 2), HAL_GPIO_ReadPin(GPIOE, 12), HAL_GPIO_ReadPin(GPIOC, 4)};
+}

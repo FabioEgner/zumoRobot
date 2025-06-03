@@ -1,0 +1,8 @@
+#include "line_detect.h"
+
+void read_lineSensor()
+{
+
+	GPIO_PinState lineSensor[1] = {HAL_GPIO_ReadPin(GPIOE, 8)};
+
+}

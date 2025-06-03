@@ -1,0 +1,21 @@
+#ifndef motor_control_h
+#define motor_control_h
+#include <stdint.h>
+#include <stdio.h>
+#include "stm32h743xx.h"
+#include "stm32h7xx_hal.h"
+
+//basic template GPIO line sensor out
+GPIO_InitTypeDef GPIO_Init_Line_detect_out =
+{
+	-1,// before using set to right pin
+	PIO_MODE_OUTPUT_PP,
+	GPIO_NOPULL,
+	GPIO_SPEED_FREQ_LOW
+};
+
+
+
+void read_lineSensor();
+
+#endif
