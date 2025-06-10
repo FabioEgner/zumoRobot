@@ -138,26 +138,36 @@ int main(void)
   {
 	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
 	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
-	  set_lineSensors(OUTPUT);
-	  //HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_SET);
-	  HAL_Delay(1000);
-	  set_lineSensors(INPUT);
-	  GPIO_PinState lineSensor[5] = {HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin), HAL_GPIO_ReadPin(GPIOE, LineSensor2_Pin), HAL_GPIO_ReadPin(GPIOB, LineSensor3_Pin), HAL_GPIO_ReadPin(GPIOE, LineSensor4_Pin), HAL_GPIO_ReadPin(GPIOC, LineSensor5_Pin)};
-	  //GPIO_PinState lineSensor = HAL_GPIO_ReadPin(GPIOE, 10);
-		  for (int8_t i = 0; i<= 5; i++ )
+	  set_lineSensor_state(OUTPUT);
+	  set_lineSensor_state(INPUT);
+
+	  for (int8_t j = 0; (j<= 10); j++)
+	  {
+
+/*		  lineSensor[0] = HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin);
+		  lineSensor[1] = HAL_GPIO_ReadPin(LineSensor2_GPIO_Port, LineSensor2_Pin);
+		  lineSensor[2] = HAL_GPIO_ReadPin(LineSensor3_GPIO_Port, LineSensor3_Pin);
+		  lineSensor[3] = HAL_GPIO_ReadPin(LineSensor4_GPIO_Port, LineSensor4_Pin);
+		  lineSensor[4] = HAL_GPIO_ReadPin(LineSensor5_GPIO_Port, LineSensor5_Pin);
+*/
+		  read_lineSensor(&lineSensor);
+		  printf("Cycle %d:\r\n", j);
+
+		  for (int8_t i = 0; (i<= 4); i++)
 		  {
 			  if (lineSensor[i] == GPIO_PIN_SET)
 			  {
-				  printf("[1] ",i+1);
+				  printf("[1]");
 
 			  }
 			  else
 			  {
-				  printf("[0]",i+1);
+				  printf("[0]");
 			  }
 		  }
-		  printf("\r\nleft loop\r\n");
-
+	  printf("\r\n");
+	  }
+	  break;
 	  //printf("average:%d\r\n",average);
 
 
@@ -194,7 +204,16 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
   RCC_OscInitStruct.HSIState = RCC_HSI_DIV1;
   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
-  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+  RCC_OscInitStruct.PLL.PLLM = 4;
+  RCC_OscInitStruct.PLL.PLLN = 15;
+  RCC_OscInitStruct.PLL.PLLP = 2;
+  RCC_OscInitStruct.PLL.PLLQ = 2;
+  RCC_OscInitStruct.PLL.PLLR = 2;
+  RCC_OscInitStruct.PLL.PLLRGE = RCC_PLL1VCIRANGE_3;
+  RCC_OscInitStruct.PLL.PLLVCOSEL = RCC_PLL1VCOWIDE;
+  RCC_OscInitStruct.PLL.PLLFRACN = 0;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();
@@ -205,15 +224,15 @@ void SystemClock_Config(void)
   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2
                               |RCC_CLOCKTYPE_D3PCLK1|RCC_CLOCKTYPE_D1PCLK1;
-  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
-  RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV1;
-  RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2;
-  RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV1;
-  RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV1;
+  RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV2;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV4;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2;
+  RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2;
 
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK)
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
   {
     Error_Handler();
   }
@@ -565,7 +584,7 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin : LineSensor5_Pin */
   GPIO_InitStruct.Pin = LineSensor5_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(LineSensor5_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : LineSensor3_Pin */

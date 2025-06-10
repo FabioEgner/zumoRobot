@@ -22,7 +22,7 @@ GPIO_InitTypeDef GPIO_Init_Line_detect_in =
 };
 
 
-void set_lineSensors(Gpio_in_out set_Gpio)
+void set_lineSensor_state(Gpio_in_out set_Gpio)
 {
 
 	GPIO_InitTypeDef GPIO_Init_Line_detect = {0};
@@ -50,12 +50,18 @@ void set_lineSensors(Gpio_in_out set_Gpio)
 	}
 }
 
-void charge_lineSensor_cap()
-{
 
-}
-
-void read_lineSensor()
+void read_lineSensor(GPIO_PinState *lineSensor[5]) // problem mit pointer zu funktion
 {
-	GPIO_PinState lineSensor[] = {HAL_GPIO_ReadPin(GPIOE, 8), HAL_GPIO_ReadPin(GPIOE, 10), HAL_GPIO_ReadPin(GPIOB, 2), HAL_GPIO_ReadPin(GPIOE, 12), HAL_GPIO_ReadPin(GPIOC, 4)};
+	for (int8_t i = 0; (i <= 4); i++)
+	{
+		*(lineSensor[i]) = HAL_GPIO_ReadPin(LINE_SENS_PORT_ARR[i], LINE_SENS_PIN_ARR[i]);
+		/*
+		*(lineSensor[1]) = HAL_GPIO_ReadPin(GPIOE, 10);
+		*(lineSensor[2]) = HAL_GPIO_ReadPin(GPIOB, 2);
+		*(lineSensor[3]) = HAL_GPIO_ReadPin(GPIOE, 12);
+		*(lineSensor[4]) = HAL_GPIO_ReadPin(GPIOC, 4);
+		*/
+	}
+	__NOP();
 }
