@@ -34,16 +34,13 @@ void set_lineSensors(Gpio_in_out set_Gpio)
 	{
 		GPIO_Init_Line_detect = GPIO_Init_Line_detect_out;
 	}
-	GPIO_Init_Line_detect.Pin = LineSensor1_Pin;
-	HAL_GPIO_Init(LineSensor1_GPIO_Port, &GPIO_Init_Line_detect);
-	GPIO_Init_Line_detect.Pin = LineSensor2_Pin;
-	HAL_GPIO_Init(LineSensor2_GPIO_Port, &GPIO_Init_Line_detect);
-	GPIO_Init_Line_detect.Pin = LineSensor3_Pin;
-	HAL_GPIO_Init(LineSensor3_GPIO_Port, &GPIO_Init_Line_detect);
-	GPIO_Init_Line_detect.Pin = LineSensor4_Pin;
-	HAL_GPIO_Init(LineSensor4_GPIO_Port, &GPIO_Init_Line_detect);
-	GPIO_Init_Line_detect.Pin = LineSensor5_Pin;
-	HAL_GPIO_Init(LineSensor5_GPIO_Port, &GPIO_Init_Line_detect);
+	for (uint16_t i = 0; i <= 5; i++)
+	{
+		GPIO_Init_Line_detect.Pin = LINE_SENS_PIN_ARR[i];
+		HAL_GPIO_Init(LINE_SENS_PORT_ARR[i], &GPIO_Init_Line_detect);
+		GPIO_Init_Line_detect.Pin = LINE_SENS_PIN_ARR[i];
+	}
+
 	if (set_Gpio == OUTPUT)
 	{
 		for (uint16_t i = 0; i <= 5; i++)

@@ -127,6 +127,7 @@ int main(void)
   uint8_t motor_left = 0;
   uint8_t motor_right =1;
   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
+  GPIO_PinState lineSensor[5] = {0};
 
   /* USER CODE END 2 */
 
@@ -137,24 +138,28 @@ int main(void)
   {
 	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
 	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
-	  set_lineSensors(1);
-	  HAL_GPIO_WritePin(GPIOE, 8, GPIO_PIN_SET);
-	  HAL_Delay(500);
-	  set_lineSensors(0);
-	  for(int8_t i = 0; i<= 100; i++ )
-	  {
-		  GPIO_PinState lineSensor = HAL_GPIO_ReadPin(GPIOE, 8);
-		  HAL_Delay(50);
-		  if (lineSensor == GPIO_PIN_SET)
+	  set_lineSensors(OUTPUT);
+	  //HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_SET);
+	  HAL_Delay(1000);
+	  set_lineSensors(INPUT);
+	  //GPIO_PinState lineSensor[5] = {HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin), HAL_GPIO_ReadPin(GPIOE, LineSensor2_Pin), HAL_GPIO_ReadPin(GPIOB, LineSensor3_Pin), HAL_GPIO_ReadPin(GPIOE, LineSensor4_Pin), HAL_GPIO_ReadPin(GPIOC, LineSensor5_Pin)};
+	  GPIO_PinState lineSensor[5] = {0};
+	  GPIO_PinState lineSensor[0] = [HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin)];
+	  //GPIO_PinState lineSensor = HAL_GPIO_ReadPin(GPIOE, 10);
+		  for (int8_t i = 0; i<= 5; i++ )
 		  {
-			  printf("succsess\r\n");
+			  if (lineSensor[i] == GPIO_PIN_SET)
+			  {
+				  printf("%d 1 \r\n",i+1);
 
+			  }
+			  else
+			  {
+				  printf("%d 0 \r\n",i+1);
+			  }
 		  }
-		  else
-		  {
-			  printf("failed\r\n");
-		  }
-	  }
+		  printf("left loop\r\n");
+
 	  //printf("average:%d\r\n",average);
 
 

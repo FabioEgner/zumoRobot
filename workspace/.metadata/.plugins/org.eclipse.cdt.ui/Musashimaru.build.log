@@ -1,10 +1,21 @@
-16:44:29 **** Incremental Build of configuration Debug for project Musashimaru ****
+09:45:50 **** Incremental Build of configuration Debug for project Musashimaru ****
 make -j24 all 
+arm-none-eabi-gcc "../Core/Src/line_detect.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/line_detect.d" -MT"Core/Src/line_detect.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/line_detect.o"
+../Core/Src/line_detect.c: In function 'read_lineSensor':
+../Core/Src/line_detect.c:70:23: warning: unused variable 'lineSensor' [-Wunused-variable]
+   70 |         GPIO_PinState lineSensor[] = {HAL_GPIO_ReadPin(GPIOE, 8), HAL_GPIO_ReadPin(GPIOE, 10), HAL_GPIO_ReadPin(GPIOB, 2), HAL_GPIO_ReadPin(GPIOE, 12), HAL_GPIO_ReadPin(GPIOC, 4)};
+      |                       ^~~~~~~~~~
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
 arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
    text	   data	    bss	    dec	    hex	filename
-  35140	    184	   2440	  37764	   9384	Musashimaru.elf
+  35088	    184	   2440	  37712	   9350	Musashimaru.elf
 Finished building: default.size.stdout
  
+Finished building: Musashimaru.list
+ 
 
-16:44:29 Build Finished. 0 errors, 0 warnings. (took 139ms)
+09:45:50 Build Finished. 0 errors, 1 warnings. (took 327ms)
 

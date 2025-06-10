@@ -148,15 +148,15 @@ int main(void)
 		  {
 			  if (lineSensor[i] == GPIO_PIN_SET)
 			  {
-				  printf("%d loaded \r\n",i+1);
+				  printf("[1] ",i+1);
 
 			  }
 			  else
 			  {
-				  printf("%d empty \r\n",i+1);
+				  printf("[0]",i+1);
 			  }
 		  }
-		  printf("left loop\r\n");
+		  printf("\r\nleft loop\r\n");
 
 	  //printf("average:%d\r\n",average);
 

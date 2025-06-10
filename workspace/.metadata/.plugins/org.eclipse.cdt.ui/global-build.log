@@ -7660,3 +7660,415 @@ arm-none-eabi-size  Musashimaru.elf
   35140	    184	   2440	  37764	   9384	Musashimaru.elf
 Finished building: default.size.stdout
  
+09:01:28 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-size  Musashimaru.elf 
+   text	   data	    bss	    dec	    hex	filename
+  35140	    184	   2440	  37764	   9384	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+09:01:48 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-size  Musashimaru.elf 
+   text	   data	    bss	    dec	    hex	filename
+  35140	    184	   2440	  37764	   9384	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+09:20:17 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-size  Musashimaru.elf 
+   text	   data	    bss	    dec	    hex	filename
+  35140	    184	   2440	  37764	   9384	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+09:21:36 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:629:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  629 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35128	    184	   2440	  37752	   9378	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:27:19 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:147:25: error: conflicting types for 'lineSensor'; have 'GPIO_PinState[0]'
+  147 |           GPIO_PinState lineSensor[0] = {HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin)};
+      |                         ^~~~~~~~~~
+../Core/Src/main.c:146:25: note: previous definition of 'lineSensor' with type 'GPIO_PinState[5]'
+  146 |           GPIO_PinState lineSensor[5] = {0};
+      |                         ^~~~~~~~~~
+../Core/Src/main.c:147:42: warning: excess elements in array initializer
+  147 |           GPIO_PinState lineSensor[0] = {HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin)};
+      |                                          ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:147:42: note: (near initialization for 'lineSensor')
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:631:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  631 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+make: *** [Core/Src/subdir.mk:40: Core/Src/main.o] Error 1
+"make -j24 all" terminated with exit code 2. Build might be incomplete.
+09:28:15 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:147:25: error: conflicting types for 'lineSensor'; have 'GPIO_PinState[0]'
+  147 |           GPIO_PinState lineSensor[0] = [HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin)];
+      |                         ^~~~~~~~~~
+../Core/Src/main.c:146:25: note: previous definition of 'lineSensor' with type 'GPIO_PinState[5]'
+  146 |           GPIO_PinState lineSensor[5] = {0};
+      |                         ^~~~~~~~~~
+../Core/Src/main.c:147:41: error: expected expression before '[' token
+  147 |           GPIO_PinState lineSensor[0] = [HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin)];
+      |                                         ^
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:631:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  631 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+make: *** [Core/Src/subdir.mk:40: Core/Src/main.o] Error 1
+"make -j24 all" terminated with exit code 2. Build might be incomplete.
+09:28:48 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:147:27: error: expected expression before '[' token
+  147 |           lineSensor[0] = [HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin)];
+      |                           ^
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:631:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  631 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+make: *** [Core/Src/subdir.mk:40: Core/Src/main.o] Error 1
+"make -j24 all" terminated with exit code 2. Build might be incomplete.
+09:29:39 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:147:30: error: expected expression before '[' token
+  147 |           lineSensorArr[0] = [HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin)];
+      |                              ^
+../Core/Src/main.c:146:25: warning: variable 'lineSensorArr' set but not used [-Wunused-but-set-variable]
+  146 |           GPIO_PinState lineSensorArr[1] = {0};
+      |                         ^~~~~~~~~~~~~
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:631:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  631 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+make: *** [Core/Src/subdir.mk:40: Core/Src/main.o] Error 1
+"make -j24 all" terminated with exit code 2. Build might be incomplete.
+09:30:15 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:146:25: warning: variable 'lineSensorArr' set but not used [-Wunused-but-set-variable]
+  146 |           GPIO_PinState lineSensorArr[1] = {0};
+      |                         ^~~~~~~~~~~~~
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:631:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  631 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35044	    184	   2440	  37668	   9324	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:30:38 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:146:25: warning: variable 'lineSensorArr' set but not used [-Wunused-but-set-variable]
+  146 |           GPIO_PinState lineSensorArr[] = {0};
+      |                         ^~~~~~~~~~~~~
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:631:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  631 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35044	    184	   2440	  37668	   9324	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:30:59 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:146:25: warning: variable 'lineSensorArr' set but not used [-Wunused-but-set-variable]
+  146 |           GPIO_PinState lineSensorArr[] = {0};
+      |                         ^~~~~~~~~~~~~
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:631:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  631 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35044	    184	   2440	  37668	   9324	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:32:57 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:629:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  629 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35128	    184	   2440	  37752	   9378	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:33:56 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:629:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  629 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35128	    184	   2440	  37752	   9378	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:34:22 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:42: warning: too many arguments for format [-Wformat-extra-args]
+  151 |                                   printf("[1] ",i+1);
+      |                                          ^~~~~~
+../Core/Src/main.c:156:42: warning: too many arguments for format [-Wformat-extra-args]
+  156 |                                   printf("[0]",i+1);
+      |                                          ^~~~~
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:629:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  629 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35124	    184	   2440	  37748	   9374	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:34:44 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:151:42: warning: too many arguments for format [-Wformat-extra-args]
+  151 |                                   printf("[1] ",i+1);
+      |                                          ^~~~~~
+../Core/Src/main.c:156:42: warning: too many arguments for format [-Wformat-extra-args]
+  156 |                                   printf("[0]",i+1);
+      |                                          ^~~~~
+../Core/Src/main.c:136:12: warning: unused variable 'div_buffer' [-Wunused-variable]
+  136 |   uint32_t div_buffer[100] = {0};
+      |            ^~~~~~~~~~
+../Core/Src/main.c:130:17: warning: unused variable 'lineSensor' [-Wunused-variable]
+  130 |   GPIO_PinState lineSensor[5] = {0};
+      |                 ^~~~~~~~~~
+../Core/Src/main.c: In function 'average_div':
+../Core/Src/main.c:629:29: warning: format '%d' expects argument of type 'int', but argument 2 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+  629 |           printf("average: %d \r\n", average);
+      |                            ~^        ~~~~~~~
+      |                             |        |
+      |                             int      uint32_t {aka long unsigned int}
+      |                            %ld
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35128	    184	   2440	  37752	   9378	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:38:38 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/line_detect.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/line_detect.d" -MT"Core/Src/line_detect.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/line_detect.o"
+../Core/Src/line_detect.c: In function 'read_lineSensor':
+../Core/Src/line_detect.c:64:23: warning: unused variable 'lineSensor' [-Wunused-variable]
+   64 |         GPIO_PinState lineSensor[] = {HAL_GPIO_ReadPin(GPIOE, 8), HAL_GPIO_ReadPin(GPIOE, 10), HAL_GPIO_ReadPin(GPIOB, 2), HAL_GPIO_ReadPin(GPIOE, 12), HAL_GPIO_ReadPin(GPIOC, 4)};
+      |                       ^~~~~~~~~~
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35136	    184	   2440	  37760	   9380	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:39:10 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/line_detect.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/line_detect.d" -MT"Core/Src/line_detect.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/line_detect.o"
+../Core/Src/line_detect.c: In function 'read_lineSensor':
+../Core/Src/line_detect.c:64:23: warning: unused variable 'lineSensor' [-Wunused-variable]
+   64 |         GPIO_PinState lineSensor[] = {HAL_GPIO_ReadPin(GPIOE, 8), HAL_GPIO_ReadPin(GPIOE, 10), HAL_GPIO_ReadPin(GPIOB, 2), HAL_GPIO_ReadPin(GPIOE, 12), HAL_GPIO_ReadPin(GPIOC, 4)};
+      |                       ^~~~~~~~~~
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35128	    184	   2440	  37752	   9378	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
+09:45:50 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/line_detect.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/line_detect.d" -MT"Core/Src/line_detect.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/line_detect.o"
+../Core/Src/line_detect.c: In function 'read_lineSensor':
+../Core/Src/line_detect.c:70:23: warning: unused variable 'lineSensor' [-Wunused-variable]
+   70 |         GPIO_PinState lineSensor[] = {HAL_GPIO_ReadPin(GPIOE, 8), HAL_GPIO_ReadPin(GPIOE, 10), HAL_GPIO_ReadPin(GPIOB, 2), HAL_GPIO_ReadPin(GPIOE, 12), HAL_GPIO_ReadPin(GPIOC, 4)};
+      |                       ^~~~~~~~~~
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
+arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
+   text	   data	    bss	    dec	    hex	filename
+  35088	    184	   2440	  37712	   9350	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+Finished building: Musashimaru.list
+ 
