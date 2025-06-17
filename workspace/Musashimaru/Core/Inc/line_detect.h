@@ -8,8 +8,15 @@
 #include "stm32h7xx_hal_gpio.h"
 
 #define LEN_LINE_SENS (5)
+#define  BUFFER_SENSOR_LENGTH (8)
 extern uint16_t LINE_SENS_PIN_ARR[LEN_LINE_SENS];
 extern GPIO_TypeDef * LINE_SENS_PORT_ARR[LEN_LINE_SENS];
+typedef enum
+{
+	LEFT,
+	RIGHT,
+	FRONT
+}line_position;
 typedef enum
 {
 	INPUT,
@@ -18,5 +25,6 @@ typedef enum
 
 void set_lineSensor_state(Gpio_in_out set_Gpio);
 void read_lineSensor(GPIO_PinState lineSensor[]);
+line_position evaluate_data(GPIO_PinState bufferSensor[][]);
 void detect_line();
 #endif

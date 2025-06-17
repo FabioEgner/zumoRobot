@@ -3,6 +3,8 @@
 	<item key="hasShownOverlayPopupBefore" value="true"/>
 	<item key="replaceBarOpen" value="false"/>
 	<list key="searchhistory">
+		<item value="hello uart"/>
+		<item value="main"/>
 		<item value="linesens"/>
 		<item value="gpio"/>
 		<item value="functio"/>
@@ -16,7 +18,5 @@
 		<item value="calibra"/>
 		<item value="print"/>
 		<item value="calibration"/>
-		<item value="while"/>
-		<item value="pfp"/>
 	</list>
 </section>

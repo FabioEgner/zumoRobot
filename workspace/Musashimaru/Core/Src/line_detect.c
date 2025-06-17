@@ -60,27 +60,43 @@ void read_lineSensor(GPIO_PinState lineSensor[])
 	__NOP();
 }
 
+line_position evaluate_data(GPIO_PinState bufferSensor[][])
+{
+	for (int8_t i = 0; (i < BUFFER_SENSOR_LENGTH); i++)
+	{
+		for (int8_t j = 0; (j <= 4); j++)
+		{
+			if(bufferSensor[i][j] = 0)
+			{
+				break;
+			}
+		}
+
+
+}
+
 void detect_line()
 {
 	GPIO_PinState lineSensor[5] = {GPIO_PIN_RESET};
-	GPIO_PinState bufferSensor[6][5] = {GPIO_PIN_RESET};
+	GPIO_PinState bufferSensor[BUFFER_SENSOR_LENGTH][5] = {GPIO_PIN_RESET};
 	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
 	set_lineSensor_state(OUTPUT);
 	//HAL_Delay(1);
 	__disable_irq();
 	set_lineSensor_state(INPUT);
-	for (int8_t i = 0; (i<= 5); i++)
+	for (int8_t i = 0; (i < BUFFER_SENSOR_LENGTH); i++)
 	{
-	  read_lineSensor(lineSensor);
-	for (int8_t j = 0; (j <= 4); j++)
-	  {
-	  bufferSensor[i][j] = lineSensor[j];
-	  }
+		read_lineSensor(lineSensor);
+		for (int8_t j = 0; (j <= 4); j++)
+		{
+			bufferSensor[i][j] = lineSensor[j];
+		}
 	}
-	for(int8_t i = 0; (i<= 5); i++)
+	for(int8_t i = 0; (i < BUFFER_SENSOR_LENGTH); i++)
 	{
 	  printf("[%d] [%d] [%d] [%d] [%d] \r\n", bufferSensor[i][0], bufferSensor[i][1], bufferSensor[i][2], bufferSensor[i][3], bufferSensor[i][4]);
 	}
 	__enable_irq();
+	//evaluate_data(bufferSensor);
 	printf("\n\r");
 }

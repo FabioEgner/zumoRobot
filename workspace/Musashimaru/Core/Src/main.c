@@ -140,26 +140,8 @@ int main(void)
   {
 	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
 	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
-	  set_lineSensor_state(OUTPUT);
-	  HAL_Delay(10);
-	  __disable_irq();
-	  set_lineSensor_state(INPUT);
-	  for (int8_t i = 0; (i<= 14); i++)
-	  {
-		  read_lineSensor(lineSensor);
-	  for (int8_t j = 0; (j <= 4); j++)
-	  	  {
-		  bufferSensor[i][j] = lineSensor[j];
-	  	  }
-	  }
-	  for(int8_t i = 0; (i<= 14); i++)
-	  {
-		  printf("[%d] [%d] [%d] [%d] [%d] \r\n", bufferSensor[i][0], bufferSensor[i][1], bufferSensor[i][2], bufferSensor[i][3], bufferSensor[i][4]);
-	  }
-	  printf("\n\r");
-	  printf("line detect:\r\n");
 	  detect_line();
-	  break;
+	  HAL_Delay(1000);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
