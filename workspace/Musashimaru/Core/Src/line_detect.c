@@ -1,7 +1,7 @@
 #include "line_detect.h"
 
 uint16_t LINE_SENS_PIN_ARR[LEN_LINE_SENS] = {LineSensor1_Pin, LineSensor2_Pin, LineSensor3_Pin, LineSensor4_Pin, LineSensor5_Pin};
-GPIO_TypeDef * LINE_SENS_PORT_ARR[LEN_LINE_SENS] = {LineSensor1_GPIO_Port, LineSensor2_GPIO_Port, LineSensor3_GPIO_Port, LineSensor4_GPIO_Port, LineSensor5_GPIO_Port};
+GPIO_TypeDef* LINE_SENS_PORT_ARR[LEN_LINE_SENS] = {LineSensor1_GPIO_Port, LineSensor2_GPIO_Port, LineSensor3_GPIO_Port, LineSensor4_GPIO_Port, LineSensor5_GPIO_Port};
 
 
 //basic template GPIO line sensor out
@@ -13,7 +13,7 @@ GPIO_InitTypeDef GPIO_Init_Line_detect_out =
 	GPIO_SPEED_FREQ_LOW
 };
 
-//basic template GPIO line sensor
+//basic template GPIO line sensor input
 GPIO_InitTypeDef GPIO_Init_Line_detect_in =
 {
 	-1,// before using set to right pin
@@ -44,24 +44,43 @@ void set_lineSensor_state(Gpio_in_out set_Gpio)
 	if (set_Gpio == OUTPUT)
 	{
 		for (uint16_t i = 0; i <= 5; i++)
-			{
-				HAL_GPIO_WritePin(LINE_SENS_PORT_ARR[i], LINE_SENS_PIN_ARR[i], GPIO_PIN_SET);
-			}
+		{
+			HAL_GPIO_WritePin(LINE_SENS_PORT_ARR[i], LINE_SENS_PIN_ARR[i], GPIO_PIN_SET);
+		}
 	}
 }
 
 
-void read_lineSensor(GPIO_PinState *lineSensor[5]) // problem mit pointer zu funktion
+void read_lineSensor(GPIO_PinState lineSensor[])
 {
 	for (int8_t i = 0; (i <= 4); i++)
 	{
-		*(lineSensor[i]) = HAL_GPIO_ReadPin(LINE_SENS_PORT_ARR[i], LINE_SENS_PIN_ARR[i]);
-		/*
-		*(lineSensor[1]) = HAL_GPIO_ReadPin(GPIOE, 10);
-		*(lineSensor[2]) = HAL_GPIO_ReadPin(GPIOB, 2);
-		*(lineSensor[3]) = HAL_GPIO_ReadPin(GPIOE, 12);
-		*(lineSensor[4]) = HAL_GPIO_ReadPin(GPIOC, 4);
-		*/
+		lineSensor[i] = HAL_GPIO_ReadPin(LINE_SENS_PORT_ARR[i], LINE_SENS_PIN_ARR[i]);
 	}
 	__NOP();
+}
+
+void detect_line()
+{
+	GPIO_PinState lineSensor[5] = {GPIO_PIN_RESET};
+	GPIO_PinState bufferSensor[6][5] = {GPIO_PIN_RESET};
+	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
+	set_lineSensor_state(OUTPUT);
+	//HAL_Delay(1);
+	__disable_irq();
+	set_lineSensor_state(INPUT);
+	for (int8_t i = 0; (i<= 5); i++)
+	{
+	  read_lineSensor(lineSensor);
+	for (int8_t j = 0; (j <= 4); j++)
+	  {
+	  bufferSensor[i][j] = lineSensor[j];
+	  }
+	}
+	for(int8_t i = 0; (i<= 5); i++)
+	{
+	  printf("[%d] [%d] [%d] [%d] [%d] \r\n", bufferSensor[i][0], bufferSensor[i][1], bufferSensor[i][2], bufferSensor[i][3], bufferSensor[i][4]);
+	}
+	__enable_irq();
+	printf("\n\r");
 }

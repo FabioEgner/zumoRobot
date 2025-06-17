@@ -117,7 +117,7 @@ int main(void)
   MX_TIM3_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  printf("hello uart!\r\n");
+  printf("\n hello uart!\r\n");
 
   HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1);
   HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_1);
@@ -126,8 +126,10 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim2);
   uint8_t motor_left = 0;
   uint8_t motor_right =1;
+
   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
-  GPIO_PinState lineSensor[5] = {0};
+  GPIO_PinState lineSensor[5] = {GPIO_PIN_RESET};
+  GPIO_PinState bufferSensor[15][5] = {GPIO_PIN_RESET};
 
   /* USER CODE END 2 */
 
@@ -139,43 +141,29 @@ int main(void)
 	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
 	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
 	  set_lineSensor_state(OUTPUT);
+	  HAL_Delay(10);
+	  __disable_irq();
 	  set_lineSensor_state(INPUT);
-
-	  for (int8_t j = 0; (j<= 10); j++)
+	  for (int8_t i = 0; (i<= 14); i++)
 	  {
-
-/*		  lineSensor[0] = HAL_GPIO_ReadPin(LineSensor1_GPIO_Port, LineSensor1_Pin);
-		  lineSensor[1] = HAL_GPIO_ReadPin(LineSensor2_GPIO_Port, LineSensor2_Pin);
-		  lineSensor[2] = HAL_GPIO_ReadPin(LineSensor3_GPIO_Port, LineSensor3_Pin);
-		  lineSensor[3] = HAL_GPIO_ReadPin(LineSensor4_GPIO_Port, LineSensor4_Pin);
-		  lineSensor[4] = HAL_GPIO_ReadPin(LineSensor5_GPIO_Port, LineSensor5_Pin);
-*/
-		  read_lineSensor(&lineSensor);
-		  printf("Cycle %d:\r\n", j);
-
-		  for (int8_t i = 0; (i<= 4); i++)
-		  {
-			  if (lineSensor[i] == GPIO_PIN_SET)
-			  {
-				  printf("[1]");
-
-			  }
-			  else
-			  {
-				  printf("[0]");
-			  }
-		  }
-	  printf("\r\n");
+		  read_lineSensor(lineSensor);
+	  for (int8_t j = 0; (j <= 4); j++)
+	  	  {
+		  bufferSensor[i][j] = lineSensor[j];
+	  	  }
 	  }
+	  for(int8_t i = 0; (i<= 14); i++)
+	  {
+		  printf("[%d] [%d] [%d] [%d] [%d] \r\n", bufferSensor[i][0], bufferSensor[i][1], bufferSensor[i][2], bufferSensor[i][3], bufferSensor[i][4]);
+	  }
+	  printf("\n\r");
+	  printf("line detect:\r\n");
+	  detect_line();
 	  break;
-	  //printf("average:%d\r\n",average);
-
-
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
   }
-
   /* USER CODE END 3 */
 }
 
@@ -227,10 +215,10 @@ void SystemClock_Config(void)
   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV1;
-  RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV2;
+  RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV1;
   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV4;
-  RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2;
-  RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV1;
+  RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV1;
 
   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
   {
