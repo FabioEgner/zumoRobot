@@ -3,6 +3,11 @@
 	<item key="hasShownOverlayPopupBefore" value="true"/>
 	<item key="replaceBarOpen" value="false"/>
 	<list key="searchhistory">
+		<item value="tim1"/>
+		<item value="disable_irq"/>
+		<item value="disable"/>
+		<item value="reverse_right_sided"/>
+		<item value="printf"/>
 		<item value="hello uart"/>
 		<item value="main"/>
 		<item value="linesens"/>
@@ -13,10 +18,5 @@
 		<item value="percentage"/>
 		<item value="tim15"/>
 		<item value="timedef"/>
-		<item value="htim"/>
-		<item value="define"/>
-		<item value="calibra"/>
-		<item value="print"/>
-		<item value="calibration"/>
 	</list>
 </section>

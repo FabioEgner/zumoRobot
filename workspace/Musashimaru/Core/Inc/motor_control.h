@@ -4,7 +4,19 @@
 #include <stdio.h>
 #include "stm32h743xx.h"
 #include "stm32h7xx_hal.h"
+#include "main.h"
 
-void set_motor_speed(TIM_TypeDef* tim_right, TIM_TypeDef* tim_left,uint8_t motor, uint16_t percentage);
-uint32_t motor_div();
+typedef enum
+{
+	MOTOR_LEFT,
+	MOTOR_RIGHT,
+	BOTH
+} motor_side;
+
+void init_motor();
+void set_motor_speed(motor_side motor, uint16_t percentage);
+void reverse_left_motor();
+void reverse_right_motor();
+void motor_encoder_left();
+void motor_encoder_right();
 #endif

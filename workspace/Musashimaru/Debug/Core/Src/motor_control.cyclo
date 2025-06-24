@@ -1,2 +1,8 @@
-../Core/Src/motor_control.c:3:6:set_motor_speed	3
-../Core/Src/motor_control.c:16:10:motor_div	1
+../Core/Src/motor_control.c:3:6:set_dir_foward	5
+../Core/Src/motor_control.c:16:6:init_motor	1
+../Core/Src/motor_control.c:22:6:set_motor_speed	5
+../Core/Src/motor_control.c:35:6:reverse	1
+../Core/Src/motor_control.c:40:6:reverse_left_motor	1
+../Core/Src/motor_control.c:45:6:reverse_right_motor	1
+../Core/Src/motor_control.c:51:6:motor_encoder_left	1
+../Core/Src/motor_control.c:56:6:motor_encoder_right	1

@@ -24,6 +24,8 @@
 /* USER CODE BEGIN Includes */
 #include "motor_control.h"
 #include "line_detect.h"
+#include "drive_logic.h"
+#include "prox_sensor.c"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -44,8 +46,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 TIM_HandleTypeDef htim1;
-TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
+TIM_HandleTypeDef htim8;
 TIM_HandleTypeDef htim12;
 TIM_HandleTypeDef htim15;
 
@@ -64,15 +66,13 @@ static void MX_TIM1_Init(void);
 static void MX_TIM15_Init(void);
 static void MX_TIM12_Init(void);
 static void MX_TIM3_Init(void);
-static void MX_TIM2_Init(void);
+static void MX_TIM8_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-uint16_t twenty_percent = 65535/5;
-uint16_t percentage = 0;
 
 
 /* USER CODE END 0 */
@@ -115,7 +115,7 @@ int main(void)
   MX_TIM15_Init();
   MX_TIM12_Init();
   MX_TIM3_Init();
-  MX_TIM2_Init();
+  MX_TIM8_Init();
   /* USER CODE BEGIN 2 */
   printf("\n hello uart!\r\n");
 
@@ -123,25 +123,33 @@ int main(void)
   HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_1);
   HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_ALL);
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
-  HAL_TIM_Base_Start_IT(&htim2);
-  uint8_t motor_left = 0;
-  uint8_t motor_right =1;
+  HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2);
+  HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_3);
 
-  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
-  GPIO_PinState lineSensor[5] = {GPIO_PIN_RESET};
-  GPIO_PinState bufferSensor[15][5] = {GPIO_PIN_RESET};
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET); // line emitter on
+  //GPIO_PinState lineSensor[5] = {GPIO_PIN_RESET};
+
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  uint32_t div_buffer[100] = {0};
+  init_motor();
+  line_position line_pos = NO_LINE;
+  //drive_logic(line_pos);
+  activate_prox_sensor();
   while (1)
   {
-	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
-	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
-	  detect_line();
-	  HAL_Delay(1000);
+//	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
+//	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
+	  read_prox_sensor();
+	  motor_encoder_left();
+	  motor_encoder_right();
+	  //motor_encoder_right();
+	  //line_pos = detect_line();
+	  //HAL_Delay(500);
+	  //drive_logic(line_pos);
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -260,51 +268,6 @@ static void MX_TIM1_Init(void)
 }
 
 /**
-  * @brief TIM2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM2_Init(void)
-{
-
-  /* USER CODE BEGIN TIM2_Init 0 */
-
-  /* USER CODE END TIM2_Init 0 */
-
-  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
-  TIM_MasterConfigTypeDef sMasterConfig = {0};
-
-  /* USER CODE BEGIN TIM2_Init 1 */
-
-  /* USER CODE END TIM2_Init 1 */
-  htim2.Instance = TIM2;
-  htim2.Init.Prescaler = 0;
-  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim2.Init.Period = 500;
-  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-  if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
-  if (HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
-  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN TIM2_Init 2 */
-
-  /* USER CODE END TIM2_Init 2 */
-
-}
-
-/**
   * @brief TIM3 Initialization Function
   * @param None
   * @retval None
@@ -349,6 +312,80 @@ static void MX_TIM3_Init(void)
   }
   /* USER CODE BEGIN TIM3_Init 2 */
   /* USER CODE END TIM3_Init 2 */
+
+}
+
+/**
+  * @brief TIM8 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM8_Init(void)
+{
+
+  /* USER CODE BEGIN TIM8_Init 0 */
+
+  /* USER CODE END TIM8_Init 0 */
+
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+  TIM_BreakDeadTimeConfigTypeDef sBreakDeadTimeConfig = {0};
+
+  /* USER CODE BEGIN TIM8_Init 1 */
+
+  /* USER CODE END TIM8_Init 1 */
+  htim8.Instance = TIM8;
+  htim8.Init.Prescaler = 0;
+  htim8.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim8.Init.Period = 3157;
+  htim8.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim8.Init.RepetitionCounter = 0;
+  htim8.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_PWM_Init(&htim8) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim8, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCNPolarity = TIM_OCNPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
+  sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
+  if (HAL_TIM_PWM_ConfigChannel(&htim8, &sConfigOC, TIM_CHANNEL_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&htim8, &sConfigOC, TIM_CHANNEL_3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
+  sBreakDeadTimeConfig.OffStateIDLEMode = TIM_OSSI_DISABLE;
+  sBreakDeadTimeConfig.LockLevel = TIM_LOCKLEVEL_OFF;
+  sBreakDeadTimeConfig.DeadTime = 0;
+  sBreakDeadTimeConfig.BreakState = TIM_BREAK_DISABLE;
+  sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
+  sBreakDeadTimeConfig.BreakFilter = 0;
+  sBreakDeadTimeConfig.Break2State = TIM_BREAK2_DISABLE;
+  sBreakDeadTimeConfig.Break2Polarity = TIM_BREAK2POLARITY_HIGH;
+  sBreakDeadTimeConfig.Break2Filter = 0;
+  sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
+  if (HAL_TIMEx_ConfigBreakDeadTime(&htim8, &sBreakDeadTimeConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM8_Init 2 */
+
+  /* USER CODE END TIM8_Init 2 */
+  HAL_TIM_MspPostInit(&htim8);
 
 }
 
@@ -539,6 +576,9 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(DIR_R_GPIO_Port, DIR_R_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(DIR_L_GPIO_Port, DIR_L_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOC, LineEmitt_Pin|LED2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
@@ -557,17 +597,36 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(LineSensor5_GPIO_Port, &GPIO_InitStruct);
 
+  /*Configure GPIO pin : ProxSensor_R_Pin */
+  GPIO_InitStruct.Pin = ProxSensor_R_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(ProxSensor_R_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : ProxSensor_Front_Pin */
+  GPIO_InitStruct.Pin = ProxSensor_Front_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(ProxSensor_Front_GPIO_Port, &GPIO_InitStruct);
+
   /*Configure GPIO pin : LineSensor3_Pin */
   GPIO_InitStruct.Pin = LineSensor3_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(LineSensor3_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LineSensor1_Pin LineSensor2_Pin LineSensor4_Pin */
-  GPIO_InitStruct.Pin = LineSensor1_Pin|LineSensor2_Pin|LineSensor4_Pin;
+  /*Configure GPIO pins : ProxSensor_L_Pin LineSensor1_Pin LineSensor2_Pin LineSensor4_Pin */
+  GPIO_InitStruct.Pin = ProxSensor_L_Pin|LineSensor1_Pin|LineSensor2_Pin|LineSensor4_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : DIR_L_Pin */
+  GPIO_InitStruct.Pin = DIR_L_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(DIR_L_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : LineEmitt_Pin LED2_Pin */
   GPIO_InitStruct.Pin = LineEmitt_Pin|LED2_Pin;
@@ -626,22 +685,8 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	  HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_3);
 	  printf("button1\r\n");
 	}
-	else if(GPIO_Pin == GPIO_PIN_1) {
-	  if (percentage >= 65535)
-	  {
-		  percentage = 0;
-	  }
-	  else{
-		  percentage += twenty_percent;
-	  }
 	  HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_5);
-
 	  printf("button2\r\n");
-	}
-	else {
-	  __NOP();
-	}
-
 }
 /* timer interrupt
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)

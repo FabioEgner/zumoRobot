@@ -1,0 +1,29 @@
+#include "motor_control.h"
+
+void set_motor_speed(TIM_TypeDef* tim_right, TIM_TypeDef* tim_left,uint8_t motor, uint16_t percentage) // motor = 1, is motor on right side
+{
+	  int pwm_value = 65535 * percentage / 100;
+	if (motor)
+	{
+		tim_right->CCR1 = pwm_value;
+	}
+	else  if(!motor)
+	{
+		tim_left->CCR1 = pwm_value;
+	}
+}
+
+void init_motor()
+{
+	HAL_GPIO_WritePin(DIR_L_GPIO_Port, DIR_L_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(DIR_R_GPIO_Port, DIR_R_Pin, GPIO_PIN_SET);
+}
+uint32_t motor_div()
+	{
+	uint32_t div = ((TIM1->CNT)>>2) - ((TIM3->CNT)>>2);
+	TIM1->CNT = 0;
+	TIM3->CNT = 0;
+	return div;
+	}
+
+

@@ -15,7 +15,8 @@ typedef enum
 {
 	LEFT,
 	RIGHT,
-	FRONT
+	FRONT,
+	NO_LINE
 }line_position;
 typedef enum
 {
@@ -25,6 +26,6 @@ typedef enum
 
 void set_lineSensor_state(Gpio_in_out set_Gpio);
 void read_lineSensor(GPIO_PinState lineSensor[]);
-line_position evaluate_data(GPIO_PinState bufferSensor[][]);
-void detect_line();
+void line_position_evaluate_data(GPIO_PinState bufferSensor[][5], line_position* line_pos);
+line_position detect_line();
 #endif
