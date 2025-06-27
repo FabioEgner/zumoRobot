@@ -19,4 +19,6 @@ void reverse_left_motor();
 void reverse_right_motor();
 void motor_encoder_left();
 void motor_encoder_right();
+void reset_turns();
+uint8_t get_turns(motor_side motor);
 #endif

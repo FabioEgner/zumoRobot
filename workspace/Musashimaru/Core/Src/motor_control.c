@@ -1,5 +1,8 @@
 #include "motor_control.h"
 
+#define ONE_TURN_LEFT (200)
+#define ONE_TURN_RIGHT (1660)
+
 void set_dir_foward(motor_side motor, int forward)
 {
 	if((motor == MOTOR_LEFT) || (motor == BOTH))
@@ -47,16 +50,36 @@ void reverse_right_motor()
 	reverse(MOTOR_RIGHT);
 }
 
-
+// one turn is 200 encoder counters
 void motor_encoder_left()
 {
 	printf("left %d\r\n",(TIM1->CNT)>>2);
 }
 
+// one turn is 1662 encoder counters
 void motor_encoder_right()
 {
 	uint32_t var = TIM3->CNT;
 	printf("right %d\r\n",var);
 }
 
+static uint8_t turns = 0;
+void reset_turns()
+{
+	turns = 0;
+}
 
+uint8_t get_turns(motor_side motor)
+{
+	if (motor == MOTOR_LEFT)
+	{
+		uint8_t turns_left = TIM1->CNT / ONE_TURN_LEFT;
+		turns = turns_left;
+	}
+	if (motor == MOTOR_RIGHT)
+	{
+		uint8_t turns_right = TIM3->CNT / ONE_TURN_RIGHT;
+		turns = turns_right;
+	}
+	return turns;
+}
