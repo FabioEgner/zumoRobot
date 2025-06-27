@@ -22,10 +22,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdbool.h>
 #include "motor_control.h"
 #include "line_detect.h"
 #include "drive_logic.h"
-#include "prox_sensor.c"
+#include "prox_sensor.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -73,7 +74,7 @@ static void MX_TIM8_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+bool button_state = false;
 
 /* USER CODE END 0 */
 
@@ -125,9 +126,7 @@ int main(void)
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_3);
-
   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET); // line emitter on
-  //GPIO_PinState lineSensor[5] = {GPIO_PIN_RESET};
 
 
   /* USER CODE END 2 */
@@ -135,21 +134,23 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   init_motor();
+
   line_position line_pos = NO_LINE;
-  //drive_logic(line_pos);
-  activate_prox_sensor();
+  //activate_prox_sensor();
   while (1)
   {
-//	  set_motor_speed(TIM15,TIM12, motor_left, percentage);
-//	  set_motor_speed(TIM15,TIM12, motor_right, percentage);
-	  read_prox_sensor();
-	  motor_encoder_left();
-	  motor_encoder_right();
+	  //set_motor_speed(TIM15,TIM12, motor_left, percentage);
+	  //set_motor_speed(TIM15,TIM12, motor_right, percentage);
+	  //read_prox_sensor();
+	  //motor_encoder_left();
 	  //motor_encoder_right();
-	  //line_pos = detect_line();
+	  //motor_encoder_right();
+	  line_pos = detect_line();
 	  //HAL_Delay(500);
-	  //drive_logic(line_pos);
-
+	  if(button_state)
+	  {
+		  drive_logic(line_pos);
+	  }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -662,20 +663,12 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 
-void average_div(uint32_t div_buffer[])
-  {
-	  for (uint8_t i = 0; i<=100; i++)
-	  {
-		  div_buffer[i] = motor_div();
-		  HAL_Delay(10);
-	  }
-	  uint32_t average = 0;
-	  for (uint8_t i = 0; i<=100; i++)
-	  {
-		  average += div_buffer[i];
-	  }
-	  printf("average: %d \r\n", average);
-  }
+/* timer interrupt
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
+{
+	motor_div();
+}
+*/
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
@@ -685,16 +678,16 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	  HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_3);
 	  printf("button1\r\n");
 	}
-	  HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_5);
-	  printf("button2\r\n");
+	if((GPIO_Pin == GPIO_PIN_1) && (!button_state))
+	{
+		button_state = true;
+		printf("button2\r\n");
+	}
+	else
+	{
+		button_state = false;
+	}
 }
-/* timer interrupt
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
-{
-	motor_div();
-}
-*/
-
 PUTCHAR_PROTOTYPE
 {
   /* Place your implementation of fputc here */
