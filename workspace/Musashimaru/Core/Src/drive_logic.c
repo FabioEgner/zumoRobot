@@ -18,6 +18,7 @@ void drive_logic(line_position line_pos)
 			uturn_right();
 			break;
 		case FRONT:
+			stop_driving();
 			break;
 		case NO_LINE:
 			slow_driving();
@@ -38,16 +39,26 @@ void stop_driving()
 void uturn_left()
 {
 	reverse_left_motor();
-	set_motor_speed(BOTH, 100);
-	HAL_Delay(500);
+	reset_turns();
+	set_motor_speed(BOTH, 20);
+	uint8_t turns = 0;
+	while (turns <= 3)
+	{
+		turns = get_turns(MOTOR_LEFT);
+	}
 	stop_driving();
 }
 
 void uturn_right()
 {
 	reverse_right_motor();
-	set_motor_speed(BOTH, 1000);
-	HAL_Delay(500);
+	set_motor_speed(BOTH, 20);
+	uint8_t turns = 0;
+	while (turns <= 3)
+	{
+		turns = get_turns(MOTOR_RIGHT);
+	}
+
 	stop_driving();
 
 }
