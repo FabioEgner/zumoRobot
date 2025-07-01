@@ -1,0 +1,47 @@
+/*
+ * drive_logic.c
+ *
+ *  Created on: Jun 24, 2025
+ *  Author: lfdet4696
+ */
+#include "drive_logic.h"
+#include "motor_control.h"
+
+void stop_driving()
+{
+	set_motor_speed(BOTH, 0);
+}
+
+void uturn_left()
+{
+	reverse_left_sided();
+	set_motor_speed(MOTOR_RIGHT, 100);
+	HAL_Delay(500);
+	stop_driving();
+}
+
+void uturn_right()
+{
+	reverse_right_sided();
+	set_motor_speed(MOTOR_LEFT, 100);
+	HAL_Delay(500);
+	stop_driving();
+
+}
+
+void drive_logic(line_position line_pos)
+{
+	switch (line_pos)
+	{
+		case LEFT:
+			uturn_left();
+			break;
+		case RIGHT:
+			uturn_right()
+			break;
+		case FRONT:
+			break;
+		case NO_LINE:
+			break;
+	}
+}

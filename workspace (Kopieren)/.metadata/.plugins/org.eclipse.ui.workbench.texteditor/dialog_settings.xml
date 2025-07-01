@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<item key="replaceBarOpen" value="false"/>
+	<list key="searchhistory">
+		<item value="tim1"/>
+		<item value="disable_irq"/>
+		<item value="disable"/>
+		<item value="reverse_right_sided"/>
+		<item value="printf"/>
+		<item value="hello uart"/>
+		<item value="main"/>
+		<item value="linesens"/>
+		<item value="gpio"/>
+		<item value="functio"/>
+		<item value="systick"/>
+		<item value="tick"/>
+		<item value="percentage"/>
+		<item value="tim15"/>
+		<item value="timedef"/>
+	</list>
+</section>

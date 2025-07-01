@@ -1,0 +1,47 @@
+13:07:10 **** Incremental Build of configuration Debug for project PA_0303 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:114:37: warning: pointer targets in passing argument 2 of 'HAL_UART_Receive' differ in signedness [-Wpointer-sign]
+  114 |           HAL_UART_Receive(&huart2, receive_buf, receive_size, 1000);
+      |                                     ^~~~~~~~~~~
+      |                                     |
+      |                                     char *
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from ../Core/Inc/main.h:30,
+                 from ../Core/Src/main.c:20:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:746:72: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'char *'
+  746 | HAL_StatusTypeDef HAL_UART_Receive(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                               ~~~~~~~~~^~~~~
+../Core/Src/main.c:125:11: warning: implicit declaration of function 'printf' [-Wimplicit-function-declaration]
+  125 |           printf("hier wird in UART gespült 1\r\n");
+      |           ^~~~~~
+../Core/Src/main.c:25:1: note: include '<stdio.h>' or provide a declaration of 'printf'
+   24 | #include "string.h"
+  +++ |+#include <stdio.h>
+   25 | /* USER CODE END Includes */
+../Core/Src/main.c:125:11: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
+  125 |           printf("hier wird in UART gespült 1\r\n");
+      |           ^~~~~~
+../Core/Src/main.c:125:11: note: include '<stdio.h>' or provide a declaration of 'printf'
+../Core/Src/main.c:71:13: warning: unused variable 'uart_buf_len' [-Wunused-variable]
+   71 |         int uart_buf_len;
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:70:14: warning: unused variable 'uart_buf' [-Wunused-variable]
+   70 |         char uart_buf[50];
+      |              ^~~~~~~~
+arm-none-eabi-gcc -o "PA_0303.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0303/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0303.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0303.elf
+ 
+arm-none-eabi-size  PA_0303.elf 
+arm-none-eabi-objdump -h -S PA_0303.elf  > "PA_0303.list"
+   text	   data	    bss	    dec	    hex	filename
+  12324	    104	   1976	  14404	   3844	PA_0303.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0303.list
+ 
+
+13:07:10 Build Finished. 0 errors, 5 warnings. (took 233ms)
+

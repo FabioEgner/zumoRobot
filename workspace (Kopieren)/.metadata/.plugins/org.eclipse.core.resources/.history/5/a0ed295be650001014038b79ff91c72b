@@ -1,0 +1,31 @@
+/*
+ * drive_logic.c
+ *
+ *  Created on: Jun 24, 2025
+ *  Author: lfdet4696
+ */
+#include "drive_logic.h"
+#include "motor_control.h"
+
+void drive_logic(line_position line_pos)
+{
+	switch (line_pos)
+	{
+		case LEFT:
+			set_motor_speed(TIM15,TIM12, 0, 0);
+			set_motor_speed(TIM15,TIM12, 1, 0);
+			break;
+		case RIGHT:
+			set_motor_speed(TIM15,TIM12, 0, 0);
+			set_motor_speed(TIM15,TIM12, 1, 0);
+			break;
+		case FRONT:
+			set_motor_speed(TIM15,TIM12, 0, 0);
+			set_motor_speed(TIM15,TIM12, 1, 0);
+			break;
+		case NO_LINE:
+			set_motor_speed(TIM15,TIM12, 0, 100);
+			set_motor_speed(TIM15,TIM12, 1, 100);
+			break;
+	}
+}

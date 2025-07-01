@@ -1,4 +1,5 @@
 #include "line_detect.h"
+#include "debugLogger.h"
 
 uint16_t LINE_SENS_PIN_ARR[LEN_LINE_SENS] = {LineSensor1_Pin, LineSensor2_Pin, LineSensor3_Pin, LineSensor4_Pin, LineSensor5_Pin};
 GPIO_TypeDef* LINE_SENS_PORT_ARR[LEN_LINE_SENS] = {LineSensor1_GPIO_Port, LineSensor2_GPIO_Port, LineSensor3_GPIO_Port, LineSensor4_GPIO_Port, LineSensor5_GPIO_Port};
@@ -94,7 +95,6 @@ line_position detect_line()
 	GPIO_PinState bufferSensor[BUFFER_SENSOR_LENGTH][5] = {GPIO_PIN_RESET};
 	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
 	set_lineSensor_state(OUTPUT);
-	//HAL_Delay(1);
 	__disable_irq();
 	set_lineSensor_state(INPUT);
 	for (int8_t i = 0; (i < BUFFER_SENSOR_LENGTH); i++)
@@ -105,12 +105,12 @@ line_position detect_line()
 			bufferSensor[i][j] = lineSensor[j];
 		}
 	}
-/* debugging the line sensor showing all line sensor status
+ //debugging the line sensor showing all line sensor status
 	for(int8_t i = 0; (i < BUFFER_SENSOR_LENGTH); i++)
 	{
-	  printf("[%d] [%d] [%d] [%d] [%d] \r\n", bufferSensor[i][0], bufferSensor[i][1], bufferSensor[i][2], bufferSensor[i][3], bufferSensor[i][4]);
+		//log_uart("[%d] [%d] [%d] [%d] [%d] \r\n", bufferSensor[i][0], bufferSensor[i][1], bufferSensor[i][2], bufferSensor[i][3], bufferSensor[i][4]);
 	}
-*/
+
 	__enable_irq();
 	line_position_evaluate_data(bufferSensor, &line_pos);
 	return line_pos;

@@ -1,0 +1,2 @@
+../Core/Src/prox_sensor.c:45:6:init_prox_sensor	1
+../Core/Src/prox_sensor.c:51:13:read_prox_sensor	3

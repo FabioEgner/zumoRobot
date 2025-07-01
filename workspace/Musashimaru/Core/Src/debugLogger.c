@@ -8,6 +8,7 @@
 
 static bool activate_logger_state = false;
 
+
 void activate_logger()
 {
 	activate_logger_state = true;

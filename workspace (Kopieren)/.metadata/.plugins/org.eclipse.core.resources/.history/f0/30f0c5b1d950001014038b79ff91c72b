@@ -1,0 +1,24 @@
+/*
+ * drive_logic.c
+ *
+ *  Created on: Jun 24, 2025
+ *      Author: lfdet4696
+ */
+#include "drive_logic.h"
+
+void drive_logic(line_position line_pos)
+{
+	switch (line_pos)
+	{
+	case LEFT:
+		break;
+	case RIGHT:
+		break;
+	case FRONT:
+		break;
+	case NO_LINE:
+		break;
+	}
+
+
+}

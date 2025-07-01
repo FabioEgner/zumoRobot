@@ -147,7 +147,7 @@ int main(void)
 	  {
 		stop_driving();
 	  }
-	  HAL_Delay(1);
+	  //HAL_Delay(1);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

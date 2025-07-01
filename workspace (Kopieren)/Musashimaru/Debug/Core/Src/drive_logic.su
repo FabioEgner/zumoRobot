@@ -1,0 +1,5 @@
+../Core/Src/drive_logic.c:10:6:drive_logic	16	static
+../Core/Src/drive_logic.c:28:6:slow_driving	8	static
+../Core/Src/drive_logic.c:33:6:stop_driving	8	static
+../Core/Src/drive_logic.c:38:6:uturn_left	8	static
+../Core/Src/drive_logic.c:46:6:uturn_right	8	static

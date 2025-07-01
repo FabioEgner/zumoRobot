@@ -1,0 +1,5 @@
+Selected I2C Test
+Searching for I2C devices on the bus...
+Device found: 0x28
+Total found devices: 1
+

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;Musashimaru/Core/Inc/read_lineSensor&apos; to &apos;read_lineSensor.h&apos;" description="Rename resource &apos;read_lineSensor&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Inc/read_lineSensor" name="read_lineSensor.h" stamp="1748946899433" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;Musashimaru/Core/Inc/read_lineSensor.h&apos; to &apos;line_detect.h&apos;" description="Rename resource &apos;read_lineSensor.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Inc/read_lineSensor.h" name="line_detect.h" stamp="1748947111674" updateReferences="true"/>
+</session>

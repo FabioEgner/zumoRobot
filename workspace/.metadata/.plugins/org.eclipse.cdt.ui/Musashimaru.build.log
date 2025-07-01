@@ -1,10 +1,17 @@
-16:32:14 **** Incremental Build of configuration Debug for project Musashimaru ****
+13:06:53 **** Incremental Build of configuration Debug for project Musashimaru ****
 make -j24 all 
+arm-none-eabi-gcc "../Core/Src/drive_logic.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/drive_logic.d" -MT"Core/Src/drive_logic.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/drive_logic.o"
+arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list"   -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Musashimaru.elf
+ 
 arm-none-eabi-size  Musashimaru.elf 
+arm-none-eabi-objdump -h -S Musashimaru.elf  > "Musashimaru.list"
    text	   data	    bss	    dec	    hex	filename
-  32888	    108	   2436	  35432	   8a68	Musashimaru.elf
+  35016	    204	   2460	  37680	   9330	Musashimaru.elf
 Finished building: default.size.stdout
  
+Finished building: Musashimaru.list
+ 
 
-16:32:14 Build Finished. 0 errors, 0 warnings. (took 80ms)
+13:06:53 Build Finished. 0 errors, 0 warnings. (took 383ms)
 

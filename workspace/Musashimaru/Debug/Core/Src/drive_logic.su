@@ -1,10 +1,10 @@
 ../Core/Src/drive_logic.c:15:6:drive_logic	8	static
 ../Core/Src/drive_logic.c:21:6:evade_line	16	static
 ../Core/Src/drive_logic.c:47:6:search_enemy	16	static
-../Core/Src/drive_logic.c:72:6:slow_driving	8	static
-../Core/Src/drive_logic.c:77:6:stop_driving	8	static,ignoring_inline_asm
-../Core/Src/drive_logic.c:83:9:turn_degrees	24	static
-../Core/Src/drive_logic.c:90:6:uturn	24	static
-../Core/Src/drive_logic.c:105:6:uturn_left	8	static
-../Core/Src/drive_logic.c:110:6:uturn_right	8	static
-../Core/Src/drive_logic.c:115:6:uturn_front	8	static
+../Core/Src/drive_logic.c:88:6:slow_driving	8	static
+../Core/Src/drive_logic.c:93:6:stop_driving	8	static,ignoring_inline_asm
+../Core/Src/drive_logic.c:99:9:turn_degrees	24	static
+../Core/Src/drive_logic.c:115:6:turn_to_side	24	static
+../Core/Src/drive_logic.c:132:6:uturn_left	8	static
+../Core/Src/drive_logic.c:137:6:uturn_right	8	static
+../Core/Src/drive_logic.c:142:6:uturn_front	8	static

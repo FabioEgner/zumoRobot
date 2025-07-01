@@ -8,7 +8,7 @@
 #include "prox_sensor.h"
 #include "debugLogger.h"
 
-void uturn(motor_side motor, uint8_t degrees);
+void turn_to_side(motor_side motor, uint8_t degrees, bool precise);
 void evade_line();
 void search_enemy();
 
@@ -46,24 +46,40 @@ void evade_line()
 
 void search_enemy()
 {
-	static uint8_t turn_degrees = 0;
+	static int times_turned_right = 0;
+	static int times_turned_left = 0;
 	enemy_found enemy_pos = NO_ENEMY;
 	enemy_pos = read_prox_sensor();
 	switch (enemy_pos)
 		{
 			case ENEMY_LEFT:
-				uturn_left();
+				//uturn_left();
+				log_uart("enemy left \r\n");
 				break;
 			case ENEMY_RIGHT:
-				uturn_right();
+				//uturn_right();
+				log_uart("ENEMY_RIGHT  \r\n");
 				break;
 			case ENEMY_FRONT:
 				slow_driving();
+				log_uart("ENEMY_FRONT  \r\n");
 				break;
 			case NO_ENEMY:
-				for(int i = 0; i<= 180; i+=18)
+				log_uart("NO_ENEMY  \r\n");
+				if(times_turned_right <= 180)
 				{
-					uturn(MOTOR_RIGHT, i);
+					turn_to_side(MOTOR_RIGHT, 9, true);
+					times_turned_right += 9;
+				}
+				else if(times_turned_left <= 180)
+				{
+					turn_to_side(MOTOR_LEFT, 9, true);
+					times_turned_left += 9;
+				}
+				else
+				{
+					times_turned_right = 0;
+					times_turned_left = 0;
 				}
 				break;
 		}
@@ -80,40 +96,51 @@ void stop_driving()
 	__NOP();
 }
 
-uint8_t turn_degrees(uint8_t degree) // drehen sich beide motoren 0.5 mal engegengesetzt dreht der zumo sich um 90 grad
+uint8_t turn_degrees(uint8_t degree, bool tenth) // drehen sich beide motoren 0.5 mal engegengesetzt dreht der zumo um 90 grad
 {
-	uint8_t tenth_turns = (degree * 5) / 90;
-	return  tenth_turns;
+	int divider = 0;
+	if(tenth)
+	{
+		divider = 90;	// tenth of a turn
+	}
+	else
+	{
+		divider = 45; // twentieth of a turn
+	}
+	uint8_t turns_needed = (degree * 5) / divider;
+	return  turns_needed;
 }
 
 
-void uturn(motor_side motor, uint8_t degrees)
+void turn_to_side(motor_side motor, uint8_t degrees, bool precise)
 {
 	set_dir_motor(motor, false);
 	reset_turns();
 	set_motor_speed(BOTH, 75);
-	uint32_t tenth_turns = 0;
-	while (tenth_turns <= turn_degrees(degrees))
+	uint32_t turns = 0;
+	while (turns <= turn_degrees(degrees, precise))
 		{
-			tenth_turns = get_tenth_turns(motor);
-			log_uart("tenth_turns left: %d \r\n", tenth_turns);
+			turns = get_tenth_turns(motor);
+			//log_uart("tenth_turns left: %d \r\n", turns);
 		}
 	set_motors_forward();
 	stop_driving();
 }
 
+
+
 void uturn_left()
 {
-	uturn(MOTOR_LEFT, 90);
+	turn_to_side(MOTOR_LEFT, 18, false);
 }
 
 void uturn_right()
 {
-	uturn(MOTOR_RIGHT, 90);
+	turn_to_side(MOTOR_RIGHT, 18, false);
 }
 
 void uturn_front()
 {
-	uturn(MOTOR_RIGHT, 180);
+	turn_to_side(MOTOR_RIGHT, 45, false);
 }
 

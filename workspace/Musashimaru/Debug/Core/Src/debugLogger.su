@@ -1,0 +1,2 @@
+../Core/Src/debugLogger.c:12:6:activate_logger	4	static
+../Core/Src/debugLogger.c:17:6:log_uart	16	static

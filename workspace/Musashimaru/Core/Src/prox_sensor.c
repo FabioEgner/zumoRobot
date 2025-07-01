@@ -44,8 +44,8 @@ proxSensor proxSensors[3] =
 
 void init_prox_sensor()
 {
-	TIM8->CCR2 = 50;
-	TIM8->CCR3 = 50;
+	TIM8->CCR2 = 100;
+	TIM8->CCR3 = 100;
 }
 
 enemy_found read_prox_sensor()

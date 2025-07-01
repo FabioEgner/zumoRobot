@@ -1,0 +1,17 @@
+10:00:53 **** Incremental Build of configuration Debug for project PA_0402 ****
+make -j24 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "PA_0402.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/PA_0402/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="PA_0402.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: PA_0402.elf
+ 
+arm-none-eabi-size  PA_0402.elf 
+arm-none-eabi-objdump -h -S PA_0402.elf  > "PA_0402.list"
+   text	   data	    bss	    dec	    hex	filename
+  26108	    468	   2052	  28628	   6fd4	PA_0402.elf
+Finished building: default.size.stdout
+ 
+Finished building: PA_0402.list
+ 
+
+10:00:54 Build Finished. 0 errors, 0 warnings. (took 217ms)
+

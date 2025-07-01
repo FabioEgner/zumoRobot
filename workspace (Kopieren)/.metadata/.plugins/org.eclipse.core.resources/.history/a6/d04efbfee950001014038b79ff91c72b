@@ -1,0 +1,21 @@
+#ifndef motor_control_h
+#define motor_control_h
+#include <stdint.h>
+#include <stdio.h>
+#include "stm32h743xx.h"
+#include "stm32h7xx_hal.h"
+#include "main.h"
+
+enum
+{
+	MOTOR_LEFT,
+	MOTOR_RIGHT
+} motor_side;
+
+void init_motor();
+void set_motor_speed(enum motor_side, uint16_t percentage);
+
+void reverse_left_sided();
+void reverse_right_sided();
+uint32_t motor_div();
+#endif
