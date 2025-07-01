@@ -21,7 +21,10 @@ GPIO_InitTypeDef GPIO_Init_Line_detect_in =
 	GPIO_PULLDOWN
 };
 
-
+void init_line_detect()
+{
+	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
+}
 void set_lineSensor_state(Gpio_in_out set_Gpio)
 {
 

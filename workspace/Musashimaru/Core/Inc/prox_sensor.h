@@ -9,8 +9,17 @@
 #define INC_PROX_SENSOR_H_
 #include <stdint.h>
 #include <stdio.h>
+#include "main.h"
+#include "debugLogger.h"
 
-void read_prox_sensor();
-void activate_prox_sensor();
+typedef enum
+{
+	ENEMY_LEFT,
+	ENEMY_RIGHT,
+	ENEMY_FRONT,
+	NO_ENEMY
+}enemy_found;
+void init_prox_sensor();
+enemy_found read_prox_sensor();
 
 #endif /* INC_PROX_SENSOR_H_ */

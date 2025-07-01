@@ -24,9 +24,9 @@
 /* USER CODE BEGIN Includes */
 #include <stdbool.h>
 #include "motor_control.h"
-#include "line_detect.h"
 #include "drive_logic.h"
 #include "prox_sensor.h"
+#include "debugLogger.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -118,7 +118,8 @@ int main(void)
   MX_TIM3_Init();
   MX_TIM8_Init();
   /* USER CODE BEGIN 2 */
-  printf("\n hello uart!\r\n");
+  activate_logger();
+  log_uart("\n Start Logging through uart!\r\n");
 
   HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1);
   HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_1);
@@ -126,31 +127,27 @@ int main(void)
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_3);
-  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET); // line emitter on
 
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  init_line_detect();
   init_motor();
+  init_prox_sensor();
 
-  line_position line_pos = NO_LINE;
-  //activate_prox_sensor();
   while (1)
   {
-	  //set_motor_speed(TIM15,TIM12, motor_left, percentage);
-	  //set_motor_speed(TIM15,TIM12, motor_right, percentage);
-	  //read_prox_sensor();
-	  //motor_encoder_left();
-	  //motor_encoder_right();
-	  //motor_encoder_right();
-	  line_pos = detect_line();
-	  //HAL_Delay(500);
 	  if(button_state)
 	  {
-		  drive_logic(line_pos);
+		  drive_logic();
 	  }
+	  else
+	  {
+		stop_driving();
+	  }
+	  HAL_Delay(1);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -670,18 +667,39 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 }
 */
 
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+bool do_debounce()
 {
+	bool debounce_state = false; // if false dont debounce
+	static uint32_t tick = 0;
+	if(tick == 0)
+	{
+		tick = HAL_GetTick();
+		return false;
+	}
+	uint32_t delay = HAL_GetTick() - tick;
+	if (delay < 1000)
+		{
+			debounce_state = true;
+		}
+	return debounce_state;
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) // maybe set buttons to falling edge for better debounce
+{
+	if(do_debounce())
+	{
+		return;
+	}
 	if(GPIO_Pin == GPIO_PIN_0)
 	{
 	  HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_9);
-	  HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_3);
 	  printf("button1\r\n");
 	}
 	if((GPIO_Pin == GPIO_PIN_1) && (!button_state))
 	{
 		button_state = true;
-		printf("button2\r\n");
+		HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+		log_uart("button2 stop\r\n");
 	}
 	else
 	{

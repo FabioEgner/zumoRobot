@@ -5,10 +5,13 @@
 #include "stm32h743xx.h"
 #include "stm32h7xx_hal.h"
 #include "line_detect.h"
+#include "motor_control.h"
 
-void drive_logic(line_position line_pos);
+void drive_logic();
 void slow_driving();
 void stop_driving();
 void uturn_left();
 void uturn_right();
+void uturn_front();
+
 #endif

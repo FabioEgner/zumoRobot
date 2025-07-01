@@ -24,6 +24,7 @@ typedef enum
 	OUTPUT
 }Gpio_in_out;
 
+void init_line_detect();
 void set_lineSensor_state(Gpio_in_out set_Gpio);
 void read_lineSensor(GPIO_PinState lineSensor[]);
 void line_position_evaluate_data(GPIO_PinState bufferSensor[][5], line_position* line_pos);
