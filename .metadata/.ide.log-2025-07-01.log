@@ -1,0 +1,5 @@
+2025-07-01 18:52:50,190 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 18:52:50.122 ERROR Chromium process exit code: -2,147,483,645
+2025-07-01 18:52:50,248 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2025-07-01 18:52:50,252 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 18:52:50.250 ERROR Crash dump dir: C:\Users\fabio\AppData\Local\JxBrowser\7.41.4\CrashReports
+2025-07-01 18:52:50,252 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2025-07-01 18:52:50,295 [ERROR] WebApp:412 - JxBrowser engine crashed! Exit code: -2147483645

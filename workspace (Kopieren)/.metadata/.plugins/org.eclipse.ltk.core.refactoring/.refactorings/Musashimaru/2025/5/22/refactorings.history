@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">
-<refactoring comment="Rename resource &apos;Musashimaru/Core/Inc/motor_control&apos; to &apos;motor_control.h&apos;" description="Rename resource &apos;motor_control&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Inc/motor_control" name="motor_control.h" stamp="1748333295944" updateReferences="true"/>
-</session>

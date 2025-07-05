@@ -63,6 +63,7 @@ void Error_Handler(void);
 #define DIR_R_GPIO_Port GPIOE
 #define LineSensor5_Pin GPIO_PIN_4
 #define LineSensor5_GPIO_Port GPIOC
+#define LineSensor5_EXTI_IRQn EXTI4_IRQn
 #define ProxSensor_R_Pin GPIO_PIN_5
 #define ProxSensor_R_GPIO_Port GPIOC
 #define ProxSensor_Front_Pin GPIO_PIN_1
@@ -73,6 +74,7 @@ void Error_Handler(void);
 #define ProxSensor_L_GPIO_Port GPIOE
 #define LineSensor1_Pin GPIO_PIN_8
 #define LineSensor1_GPIO_Port GPIOE
+#define LineSensor1_EXTI_IRQn EXTI9_5_IRQn
 #define LineSensor2_Pin GPIO_PIN_10
 #define LineSensor2_GPIO_Port GPIOE
 #define LineSensor4_Pin GPIO_PIN_12

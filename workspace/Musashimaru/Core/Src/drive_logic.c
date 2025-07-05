@@ -6,24 +6,25 @@
  */
 #include "drive_logic.h"
 #include "prox_sensor.h"
+#include "line_detection.h"
 #include "debugLogger.h"
 
-void evade_line();
+void evade_line(line_position line_pos);
 void search_enemy();
 void fast_driving();
 
 static bool locked_on = false;
 static bool debug_stop = false;
-static line_position line_pos = NO_LINE;
 
-void drive_logic()
+void drive_logic(line_position line_pos)
 {
-	evade_line();
+
 	if((line_pos != NO_LINE) && (!debug_stop))
 	{
 		locked_on = false;
+		evade_line(line_pos);
 	}
-	log_uart("locked on state: %d \r\n", locked_on);
+	//log_uart("locked on state: %d \r\n", locked_on);
 	if((!locked_on) && (!debug_stop))
 	{
 		search_enemy();
@@ -34,26 +35,19 @@ void drive_logic()
 	}
 }
 
-void evade_line()
+void evade_line(line_position line_pos)
 {
-	 line_pos = detect_line();
 	switch (line_pos)
 	{
 		case LEFT:
-			log_uart("case left \r\n");
+			//log_uart("case left \r\n");
 			uturn_right();
 			break;
 		case RIGHT:
-			log_uart("case right \r\n");
+			//log_uart("case right \r\n");
 			uturn_left();
 			break;
-		case FRONT:
-			log_uart("case front \r\n");
-			uturn_front();
-			debug_stop = true;
-			break;
 		case NO_LINE:
-			log_uart("case no_line \r\n");
 			break;
 	}
 }

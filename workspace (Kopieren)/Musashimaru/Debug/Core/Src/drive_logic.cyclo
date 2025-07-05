@@ -1,5 +1,0 @@
-../Core/Src/drive_logic.c:10:6:drive_logic	5
-../Core/Src/drive_logic.c:28:6:slow_driving	1
-../Core/Src/drive_logic.c:33:6:stop_driving	1
-../Core/Src/drive_logic.c:38:6:uturn_left	1
-../Core/Src/drive_logic.c:46:6:uturn_right	1

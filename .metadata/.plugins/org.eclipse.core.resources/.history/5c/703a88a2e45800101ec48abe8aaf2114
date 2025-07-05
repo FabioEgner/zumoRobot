@@ -1,0 +1,32 @@
+/*
+ * line_detection.c
+ *
+ *  Created on: Jul 4, 2025
+ *      Author: fabio
+ */
+#include "line_detection.h"
+#include "line_sensors.h"
+#include "stopwatch.h"
+#include "debugLogger.h"
+
+
+void calbirate_line_sensor()
+{
+
+	set_line_sensor_output(LINE_SENSOR_MIDDLE);
+	HAL_Delay(1);
+
+	GPIO_PinState detect_line_ = read_line_sensor(LINE_SENSOR_MIDDLE);
+	int count = 0;
+	start_timer_us();
+	init_line_emitter();
+	set_line_sensor_input(LINE_SENSOR_MIDDLE);
+	while(detect_line_ == 1)
+	{
+		detect_line_ = read_line_sensor(LINE_SENSOR_MIDDLE);
+		count ++;
+	}
+	int time_elapsed = time_elapsed_us();
+	log_uart("time elapsed: %d \r\n", time_elapsed);
+	log_uart("count: %d \r\n", count);
+}

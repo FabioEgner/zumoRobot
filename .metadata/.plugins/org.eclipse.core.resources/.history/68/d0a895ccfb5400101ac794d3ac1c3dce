@@ -1,0 +1,70 @@
+/*
+ * prox_sensor.c
+ *
+ *  Created on: Jun 24, 2025
+ *      Author: lfdet4696
+ */
+
+
+#include "prox_sensor.h"
+
+typedef enum
+{
+	LEFT,
+	RIGHT,
+	FRONT
+}posProxSens;
+
+typedef struct
+{
+	GPIO_TypeDef* port;
+	uint16_t pin;
+	posProxSens pos;
+	GPIO_PinState state;
+	enemyPos pos;
+
+} proxSensor;
+
+proxSensor proxSensors[3] =
+{
+	{
+		ProxSensor_L_GPIO_Port,
+		ProxSensor_L_Pin,
+		GPIO_PIN_SET,
+		ENEMY_LEFT
+
+	},
+	{
+		ProxSensor_R_GPIO_Port,
+		ProxSensor_R_Pin,
+		GPIO_PIN_SET,
+		ENEMY_RIGHT
+	},
+	{
+		ProxSensor_Front_GPIO_Port,
+		ProxSensor_Front_Pin,
+		GPIO_PIN_SET,
+		ENEMY_FRONT
+	}
+};
+
+void init_prox_sensor()
+{
+	TIM8->CCR2 = 150;
+	TIM8->CCR3 = 150;
+}
+
+enemy_found read_prox_sensor()
+{
+	enemy_found enemy_pos = NO_ENEMY;
+	for (int i = 0; i < 3; i++)
+	{
+		proxSensors[i].state = HAL_GPIO_ReadPin(proxSensors[i].port, proxSensors[i].pin);
+		if(proxSensors[i].state)
+
+
+	}
+	log_uart("Front: %d, Left: %d, Right: %d \r\n", proxSensors[FRONT].state, proxSensors[LEFT].state, proxSensors[RIGHT].state);
+	enemy_pos = proxSensors[FRONT].state;
+	return pos;
+}

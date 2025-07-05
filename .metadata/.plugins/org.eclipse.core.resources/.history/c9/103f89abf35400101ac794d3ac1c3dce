@@ -1,0 +1,30 @@
+/*
+ * debugLogger.c
+ *
+ *  Created on: Jun 27, 2025
+ *      Author: fabio
+ */
+#include "debugLogger.h"
+
+static bool activate_logger_state = false;
+
+void activate_logger()
+{
+	activate_logger_state = false;
+}
+
+static char buffer[50];
+
+
+void write_buffer(char string[])
+{
+	sprintf(buffer, string, 5);
+}
+
+void log_uart(char msg[])
+{
+	if (activate_logger)
+	{
+		printf("%s", msg);
+	}
+}

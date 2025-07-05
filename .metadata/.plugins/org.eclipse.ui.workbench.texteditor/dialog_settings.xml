@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<item key="replaceBarOpen" value="false"/>
+	<list key="searchhistory">
+		<item value="lineSensor5_pin"/>
+		<item value="HAL_NVIC"/>
+		<item value="uart"/>
+		<item value="disable"/>
+		<item value="middle"/>
+		<item value="locked_o"/>
+		<item value="//"/>
+		<item value="slow"/>
+		<item value="locked_on"/>
+		<item value="activa"/>
+		<item value="hello"/>
+		<item value="float"/>
+		<item value="delay"/>
+		<item value="printf"/>
+		<item value="set_dir_motor"/>
+	</list>
+</section>

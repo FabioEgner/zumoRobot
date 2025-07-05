@@ -1,0 +1,13 @@
+/*
+ * line_detection.h
+ *
+ *  Created on: Jul 4, 2025
+ *      Author: fabio
+ */
+
+#ifndef INC_LINE_DETECTION_H_
+#define INC_LINE_DETECTION_H_
+
+void calbirate_line_sensor();
+
+#endif /* INC_LINE_DETECTION_H_ */

@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">
-<refactoring comment="Rename resource &apos;Musashimaru/Core/Inc/drive_logic&apos; to &apos;drive_logic.h&apos;" description="Rename resource &apos;drive_logic&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Inc/drive_logic" name="drive_logic.h" stamp="1750754904078" updateReferences="true"/>
-</session>

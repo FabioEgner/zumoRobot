@@ -33,9 +33,9 @@ Core/Src/drive_logic.o: ../Core/Src/drive_logic.c \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h \
- ../Core/Inc/line_detect.h ../Core/Inc/main.h ../Core/Inc/motor_control.h \
- ../Core/Inc/prox_sensor.h ../Core/Inc/debugLogger.h \
- ../Core/Inc/debugLogger.h
+ ../Core/Inc/line_detection.h ../Core/Inc/motor_control.h \
+ ../Core/Inc/main.h ../Core/Inc/prox_sensor.h ../Core/Inc/debugLogger.h \
+ ../Core/Inc/line_detection.h ../Core/Inc/debugLogger.h
 ../Core/Inc/drive_logic.h:
 ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h:
 ../Drivers/CMSIS/Include/core_cm7.h:
@@ -70,9 +70,10 @@ Core/Src/drive_logic.o: ../Core/Src/drive_logic.c \
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h:
-../Core/Inc/line_detect.h:
-../Core/Inc/main.h:
+../Core/Inc/line_detection.h:
 ../Core/Inc/motor_control.h:
+../Core/Inc/main.h:
 ../Core/Inc/prox_sensor.h:
 ../Core/Inc/debugLogger.h:
+../Core/Inc/line_detection.h:
 ../Core/Inc/debugLogger.h:

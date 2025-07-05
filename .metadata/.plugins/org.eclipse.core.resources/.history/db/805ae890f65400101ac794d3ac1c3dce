@@ -1,0 +1,62 @@
+/*
+ * prox_sensor.c
+ *
+ *  Created on: Jun 24, 2025
+ *      Author: lfdet4696
+ */
+
+
+#include "prox_sensor.h"
+
+typedef enum
+{
+	LEFT,
+	RIGHT,
+	FRONT
+}posProxSens;
+
+typedef struct
+{
+	GPIO_TypeDef* port;
+	uint16_t pin;
+	posProxSens pos;
+	GPIO_PinState state;
+
+} proxSensor;
+
+proxSensor proxSensors[2] =
+{
+	{
+		ProxSensor_L_GPIO_Port,
+		ProxSensor_L_Pin,
+		LEFT,
+		GPIO_PIN_SET
+	},
+	{
+		ProxSensor_R_GPIO_Port,
+		ProxSensor_R_Pin,
+		RIGHT,
+		GPIO_PIN_SET
+	},
+	{
+		ProxSensor_Front_GPIO_Port,
+		ProxSensor_Front_Pin,
+		FRONT,
+		GPIO_PIN_SET
+	}
+};
+
+void init_prox_sensor()
+{
+	TIM8->CCR2 = 150;
+	TIM8->CCR3 = 150;
+}
+
+void read_prox_sensor()
+{
+	for (int i = 0; i < 3; i++)
+	{
+		proxSensors[i].state = HAL_GPIO_ReadPin(proxSensors[i].port, proxSensors[i].pin);
+		log_uart("%d", proxSensors[0].state);
+
+}

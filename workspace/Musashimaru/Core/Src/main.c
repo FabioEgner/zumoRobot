@@ -28,6 +28,7 @@
 #include "prox_sensor.h"
 #include "debugLogger.h"
 #include "stopwatch.h"
+#include "line_sensors.h"
 #include "line_detection.h"
 /* USER CODE END Includes */
 
@@ -79,7 +80,8 @@ static void MX_TIM2_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 bool button_state = false;
-
+int discharge_time_left = 0;
+int discharge_time_right = 0;
 /* USER CODE END 0 */
 
 /**
@@ -132,13 +134,10 @@ int main(void)
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_3);
-  init_line_detect();
   init_motor();
   init_prox_sensor();
-  start_timer_us();
-  HAL_Delay(10);
-  int time_elapsed = time_elapsed_us();
-  log_uart("time elapsed: %d \r\n", time_elapsed);
+  init_line_emitter();
+  line_position line_pos = NO_LINE;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -146,11 +145,13 @@ int main(void)
 
   while (1)
   {
-
-	  calbirate_line_sensor();
+	  change_line_sensor_state();
+	  log_uart("discharge times %d %d \r\n", discharge_time_left, discharge_time_right);
+	  (discharge_time_left < LINE_DISCHAREGE_TIME) ? (line_pos = LEFT) : (line_pos = NO_LINE);
+	  (discharge_time_right < LINE_DISCHAREGE_TIME) ? (line_pos = RIGHT) : (line_pos = NO_LINE);
 	  if(button_state)
 	  {
-		  drive_logic();
+		  drive_logic(line_pos);
 	  }
 	  else
 	  {
@@ -646,7 +647,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : LineSensor5_Pin */
   GPIO_InitStruct.Pin = LineSensor5_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(LineSensor5_GPIO_Port, &GPIO_InitStruct);
 
@@ -668,11 +669,17 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(LineSensor3_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : ProxSensor_L_Pin LineSensor1_Pin LineSensor2_Pin LineSensor4_Pin */
-  GPIO_InitStruct.Pin = ProxSensor_L_Pin|LineSensor1_Pin|LineSensor2_Pin|LineSensor4_Pin;
+  /*Configure GPIO pins : ProxSensor_L_Pin LineSensor2_Pin LineSensor4_Pin */
+  GPIO_InitStruct.Pin = ProxSensor_L_Pin|LineSensor2_Pin|LineSensor4_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : LineSensor1_Pin */
+  GPIO_InitStruct.Pin = LineSensor1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(LineSensor1_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : DIR_L_Pin */
   GPIO_InitStruct.Pin = DIR_L_Pin;
@@ -708,8 +715,14 @@ static void MX_GPIO_Init(void)
   HAL_NVIC_SetPriority(Switch2_EXTI_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(Switch2_EXTI_IRQn);
 
-  /* USER CODE BEGIN MX_GPIO_Init_2 */
+  HAL_NVIC_SetPriority(LineSensor5_EXTI_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(LineSensor5_EXTI_IRQn);
 
+  HAL_NVIC_SetPriority(LineSensor1_EXTI_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(LineSensor1_EXTI_IRQn);
+
+  /* USER CODE BEGIN MX_GPIO_Init_2 */
+  //HAL_NVIC_DisableIRQ(LineSensor5_EXTI_IRQn);
   /* USER CODE END MX_GPIO_Init_2 */
 }
 
@@ -741,6 +754,15 @@ bool do_debounce()
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) // maybe set buttons to falling edge for better debounce
 {
+	if(GPIO_Pin == LineSensor5_Pin)
+	{
+		discharge_time_left = time_elapsed_us();
+	}
+
+	if(GPIO_Pin == LineSensor1_Pin)
+	{
+		discharge_time_right = time_elapsed_us();
+	}
 	if(do_debounce())
 	{
 		return;
@@ -761,6 +783,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) // maybe set buttons to falling e
 	{
 		button_state = false;
 	}
+
 }
 PUTCHAR_PROTOTYPE
 {

@@ -1,0 +1,10 @@
+20:52:16 **** Incremental Build of configuration Debug for project Musashimaru ****
+make -j8 all 
+arm-none-eabi-size  Musashimaru.elf 
+   text	   data	    bss	    dec	    hex	filename
+  36528	    188	   2548	  39264	   9960	Musashimaru.elf
+Finished building: default.size.stdout
+ 
+
+20:52:16 Build Finished. 0 errors, 0 warnings. (took 260ms)
+
