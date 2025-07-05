@@ -16,7 +16,7 @@ void activate_logger()
 
 void log_uart(const char *format, ...) // Quelle chatgpt
 {
-    if (activate_logger)
+    if (activate_logger_state)
     {
         va_list args;
         va_start(args, format);

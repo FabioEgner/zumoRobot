@@ -20,6 +20,7 @@ typedef enum
 	NO_ENEMY
 }enemy_found;
 void init_prox_sensor();
+void tune_prox_sensor(bool add);
 enemy_found read_prox_sensor();
 
 #endif /* INC_PROX_SENSOR_H_ */

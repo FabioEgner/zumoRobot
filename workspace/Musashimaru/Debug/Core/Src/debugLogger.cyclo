@@ -1,2 +1,2 @@
 ../Core/Src/debugLogger.c:12:6:activate_logger	1
-../Core/Src/debugLogger.c:17:6:log_uart	1
+../Core/Src/debugLogger.c:17:6:log_uart	2

@@ -13,5 +13,5 @@ void stop_driving();
 void uturn_left();
 void uturn_right();
 void uturn_front();
-
+void turn_to_side(motor_side motor, uint8_t degrees);
 #endif

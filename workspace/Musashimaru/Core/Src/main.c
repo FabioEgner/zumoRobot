@@ -27,6 +27,8 @@
 #include "drive_logic.h"
 #include "prox_sensor.h"
 #include "debugLogger.h"
+#include "stopwatch.h"
+#include "line_detection.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -47,6 +49,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 TIM_HandleTypeDef htim1;
+TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
 TIM_HandleTypeDef htim8;
 TIM_HandleTypeDef htim12;
@@ -68,6 +71,7 @@ static void MX_TIM15_Init(void);
 static void MX_TIM12_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_TIM8_Init(void);
+static void MX_TIM2_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -117,28 +121,33 @@ int main(void)
   MX_TIM12_Init();
   MX_TIM3_Init();
   MX_TIM8_Init();
+  MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   activate_logger();
   log_uart("\n Start Logging through uart!\r\n");
-
+  HAL_TIM_Base_Start(&htim2);
   HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1);
   HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_1);
   HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_ALL);
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_3);
-
-
+  init_line_detect();
+  init_motor();
+  init_prox_sensor();
+  start_timer_us();
+  HAL_Delay(10);
+  int time_elapsed = time_elapsed_us();
+  log_uart("time elapsed: %d \r\n", time_elapsed);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  init_line_detect();
-  init_motor();
-  init_prox_sensor();
 
   while (1)
   {
+
+	  calbirate_line_sensor();
 	  if(button_state)
 	  {
 		  drive_logic();
@@ -152,6 +161,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
   }
+
   /* USER CODE END 3 */
 }
 
@@ -262,6 +272,51 @@ static void MX_TIM1_Init(void)
   /* USER CODE BEGIN TIM1_Init 2 */
 
   /* USER CODE END TIM1_Init 2 */
+
+}
+
+/**
+  * @brief TIM2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM2_Init(void)
+{
+
+  /* USER CODE BEGIN TIM2_Init 0 */
+
+  /* USER CODE END TIM2_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM2_Init 1 */
+
+  /* USER CODE END TIM2_Init 1 */
+  htim2.Instance = TIM2;
+  htim2.Init.Prescaler = 60;
+  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim2.Init.Period = 4294967295;
+  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM2_Init 2 */
+
+  /* USER CODE END TIM2_Init 2 */
 
 }
 
@@ -694,6 +749,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) // maybe set buttons to falling e
 	{
 	  HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_9);
 	  printf("button1\r\n");
+	  tune_prox_sensor(true);
 	}
 	if((GPIO_Pin == GPIO_PIN_1) && (!button_state))
 	{
@@ -701,7 +757,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) // maybe set buttons to falling e
 		HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
 		log_uart("button2 stop\r\n");
 	}
-	else
+	else if (GPIO_Pin == GPIO_PIN_1)
 	{
 		button_state = false;
 	}

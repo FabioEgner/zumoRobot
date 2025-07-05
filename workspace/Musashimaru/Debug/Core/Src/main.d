@@ -35,7 +35,8 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h \
  ../Core/Inc/main.h ../Core/Inc/drive_logic.h ../Core/Inc/line_detect.h \
  ../Core/Inc/motor_control.h ../Core/Inc/prox_sensor.h \
- ../Core/Inc/debugLogger.h ../Core/Inc/debugLogger.h
+ ../Core/Inc/debugLogger.h ../Core/Inc/debugLogger.h \
+ ../Core/Inc/stopwatch.h ../Core/Inc/line_detection.h
 ../Core/Inc/main.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h:
 ../Core/Inc/stm32h7xx_hal_conf.h:
@@ -78,3 +79,5 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Core/Inc/prox_sensor.h:
 ../Core/Inc/debugLogger.h:
 ../Core/Inc/debugLogger.h:
+../Core/Inc/stopwatch.h:
+../Core/Inc/line_detection.h:

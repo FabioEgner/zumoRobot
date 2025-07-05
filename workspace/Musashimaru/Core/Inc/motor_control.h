@@ -24,6 +24,5 @@ void reverse_right_motor();
 void motor_encoder_left();
 void motor_encoder_right();
 void reset_turns();
-uint32_t get_tenth_turns(motor_side motor);
-
+uint32_t get_turns(motor_side motor);
 #endif

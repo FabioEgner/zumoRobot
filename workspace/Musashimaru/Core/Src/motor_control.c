@@ -1,6 +1,5 @@
 #include "motor_control.h"
 
-#define ONE_TENTH_TURN (166)
 #define ONE_TWENTIETH_TURN (83)
 
 
@@ -71,39 +70,21 @@ void reset_turns()
 	TIM3->CNT = 0;
 }
 
-void get_turns(motor_side motor, bool precise)
+uint32_t get_turns(motor_side motor)
 {
-	uint32_t turn_precision = 0;
-	if (precise)
-	{
-		turn_precision = ONE_TWENTIETH_TURN;
-	}
-	else
-	{
-		turn_precision = ONE_TENTH_TURN;
-	}
 	if (motor == MOTOR_LEFT)
 	{
-		uint32_t turns_left = TIM1->CNT / turn_precision;
+		uint32_t turns_left = TIM1->CNT / ONE_TWENTIETH_TURN;
 
 		//printf("left %d\r\n",(TIM1->CNT));
 		turns = turns_left;
 	}
 	if (motor == MOTOR_RIGHT)
 	{
-		uint32_t turns_right = (TIM3->CNT) / turn_precision;
+		uint32_t turns_right = (TIM3->CNT) / ONE_TWENTIETH_TURN;
 		//("cnt right: %d", (TIM3->CNT));
 		turns = turns_right;
 	}
+	return turns;
 }
 
-uint32_t get_tenth_turns(motor_side motor)
-{
-	get_turns(motor, false);
-	return turns;
-}
-uint32_t get_twentieth_turns(motor_side motor)
-{
-	get_turns(motor, true);
-	return turns;
-}

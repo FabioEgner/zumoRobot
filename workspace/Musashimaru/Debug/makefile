@@ -60,8 +60,8 @@ all: main-build
 main-build: Musashimaru.elf secondary-outputs
 
 # Tool invocations
-Musashimaru.elf Musashimaru.map: $(OBJS) $(USER_OBJS) /home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"/home/lfdet4696/et1062_ms_sose25_egner/workspace/Musashimaru/STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Musashimaru.elf Musashimaru.map: $(OBJS) $(USER_OBJS) C:\Users\fabio\et1062_ms_sose25_egner\workspace\Musashimaru\STM32H743VITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Musashimaru.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\Users\fabio\et1062_ms_sose25_egner\workspace\Musashimaru\STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Musashimaru.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

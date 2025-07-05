@@ -48,6 +48,18 @@ void init_prox_sensor()
 	TIM8->CCR3 = 100;
 }
 
+void tune_prox_sensor(bool add)
+{
+	int add_toPWM = 5;
+	if (!add)
+	{
+		add = add * (- 1);
+	}
+	TIM8->CCR2 += add_toPWM;
+	TIM8->CCR3 += add_toPWM;
+	printf("pwm_value: %d", (TIM8->CCR3));
+}
+
 enemy_found read_prox_sensor()
 {
 	enemy_found enemy_pos = NO_ENEMY;
