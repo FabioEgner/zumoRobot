@@ -3,6 +3,11 @@
 	<item key="hasShownOverlayPopupBefore" value="true"/>
 	<item key="replaceBarOpen" value="false"/>
 	<list key="searchhistory">
+		<item value="hal_de"/>
+		<item value="hal_"/>
+		<item value="uturn"/>
+		<item value="log"/>
+		<item value="&amp;htim8"/>
 		<item value="tim1"/>
 		<item value="disable_irq"/>
 		<item value="disable"/>
@@ -13,10 +18,5 @@
 		<item value="linesens"/>
 		<item value="gpio"/>
 		<item value="functio"/>
-		<item value="systick"/>
-		<item value="tick"/>
-		<item value="percentage"/>
-		<item value="tim15"/>
-		<item value="timedef"/>
 	</list>
 </section>
