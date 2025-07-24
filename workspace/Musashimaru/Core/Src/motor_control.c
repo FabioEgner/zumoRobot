@@ -1,6 +1,7 @@
 #include "motor_control.h"
+#include "debugLogger.h"
 
-#define ONE_TWENTIETH_TURN (83)
+#define THREE_DEGREE_TURN (3.1) // NINETY_DEGREE_TURN is 279 encoder value (at full speed)
 
 
 // function to handle dircetions
@@ -23,16 +24,16 @@ void set_dir_motor(motor_side motor, bool forward)
 //sets initial direction to forward
 void init_motor()
 {
-	set_dir_motor(MOTOR_LEFT, true);
-	set_dir_motor(MOTOR_RIGHT, true);
+	set_motors_forward();
 }
+
 
 void set_motors_forward()
 {
 	set_dir_motor(BOTH, true);
 }
 
-void reverse_both_motors()
+void set_motors_reverse()
 {
 	set_dir_motor(BOTH, false);
 }
@@ -62,29 +63,40 @@ void set_motor_speed(motor_side motor, uint16_t percentage) // motor = 1, is mot
 
 
 
-static int turns = 0;
-void reset_turns()
+static uint32_t increment_left = 0;
+static uint32_t increment_right = 0;
+void reset_increment()
 {
-	turns = 0;
+	increment_left = 0;
+	increment_right = 0;
 	TIM1->CNT = 0;
 	TIM3->CNT = 0;
 }
 
-uint32_t get_turns(motor_side motor)
+uint32_t get_increment(motor_side motor)
 {
-	if (motor == MOTOR_LEFT)
+	uint32_t increment = increment;
+	increment_right = TIM3->CNT;
+	increment_left = TIM1->CNT;
+	if(motor != MOTOR_RIGHT)
 	{
-		uint32_t turns_left = TIM1->CNT / ONE_TWENTIETH_TURN;
+		increment_right = 65535 - increment_right;
+	}
+	if(motor != MOTOR_LEFT)
+	{
+		increment_left = 65535 - increment_left;
+	}
+	if (increment_left < increment_right)
+	{
+		increment = increment_left;
+	}
+	else
+	{
+		increment = increment_right;
+	}
 
-		//printf("left %d\r\n",(TIM1->CNT));
-		turns = turns_left;
-	}
-	if (motor == MOTOR_RIGHT)
-	{
-		uint32_t turns_right = (TIM3->CNT) / ONE_TWENTIETH_TURN;
-		//("cnt right: %d", (TIM3->CNT));
-		turns = turns_right;
-	}
-	return turns;
+	log_uart("tim1: %d\r\n", increment_right);
+	log_uart("tim3: %d\r\n", increment_left);
+	return increment;
 }
 

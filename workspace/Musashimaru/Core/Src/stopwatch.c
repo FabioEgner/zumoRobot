@@ -6,25 +6,43 @@
  */
 
 #include "stopwatch.h"
+// four timers to keep track of the line sensors
+static int32_t start_time[4] = {0};
+static int32_t time_elapsed[4] = {0};
 
-static int32_t start_time = 0;
-
-void start_timer_us()
+void reset_stopwatch()
 {
-
 	TIM2->CNT = 0;
-	start_time = TIM2->CNT;
 }
 
-int32_t time_elapsed_us()
+void init_stopwatch()
 {
-	int32_t time_elapsed = (TIM2->CNT - start_time);
-	return time_elapsed;
+	reset_stopwatch();
 }
 
-void time_delay_until(int micro_sec)
+void reset_timer(Discharge_timer timer)
 {
-	while(time_elapsed_us() < micro_sec)
+	start_time[timer] = 0;
+}
+
+void start_timer(Discharge_timer timer)
+{
+	start_time[timer] = TIM2->CNT;
+}
+
+void set_time_elapsed(Discharge_timer timer)
+{
+	time_elapsed[timer] = (TIM2->CNT - start_time[timer]);
+}
+
+uint32_t get_time_elapsed(Discharge_timer timer)
+{
+	return time_elapsed[timer];
+}
+
+void time_delay_until_timer(Discharge_timer timer) // makes sure timer was already written
+{
+	while((get_time_elapsed(timer)) == 0)
 	{
 		__NOP();
 	}

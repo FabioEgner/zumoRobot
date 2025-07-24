@@ -29,9 +29,19 @@ lineSensor LINE_SENSOR_RIGHT = {
 	.port = LineSensor1_GPIO_Port
 };
 
+lineSensor LINE_SENSOR_RIGHT_MIDDLE = {
+	.pin = LineSensor2_Pin,
+	.port = LineSensor2_GPIO_Port
+};
+
 lineSensor LINE_SENSOR_MIDDLE = {
 	.pin = LineSensor3_Pin,
 	.port = LineSensor3_GPIO_Port
+};
+
+lineSensor LINE_SENSOR_LEFT_MIDDLE = {
+	.pin = LineSensor4_Pin,
+	.port = LineSensor4_GPIO_Port
 };
 
 lineSensor LINE_SENSOR_LEFT = {
@@ -59,6 +69,7 @@ void init_line_emitter()
 {
 	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
 }
+
 GPIO_PinState read_line_sensor(lineSensor line_sensor)
 {
 	GPIO_PinState line_sensor_state = HAL_GPIO_ReadPin(line_sensor.port, line_sensor.pin);

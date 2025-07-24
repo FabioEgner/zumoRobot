@@ -1,6 +1,6 @@
+"./Core/Src/battle_logic.o"
 "./Core/Src/debugLogger.o"
-"./Core/Src/drive_logic.o"
-"./Core/Src/line_detect.o"
+"./Core/Src/drive_control.o"
 "./Core/Src/line_detection.o"
 "./Core/Src/line_sensors.o"
 "./Core/Src/main.o"

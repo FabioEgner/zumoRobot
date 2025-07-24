@@ -77,8 +77,10 @@ void Error_Handler(void);
 #define LineSensor1_EXTI_IRQn EXTI9_5_IRQn
 #define LineSensor2_Pin GPIO_PIN_10
 #define LineSensor2_GPIO_Port GPIOE
+#define LineSensor2_EXTI_IRQn EXTI15_10_IRQn
 #define LineSensor4_Pin GPIO_PIN_12
 #define LineSensor4_GPIO_Port GPIOE
+#define LineSensor4_EXTI_IRQn EXTI15_10_IRQn
 #define DIR_L_Pin GPIO_PIN_13
 #define DIR_L_GPIO_Port GPIOB
 #define LineEmitt_Pin GPIO_PIN_6

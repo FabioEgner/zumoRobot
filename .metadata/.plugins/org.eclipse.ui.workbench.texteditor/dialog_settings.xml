@@ -3,20 +3,20 @@
 	<item key="hasShownOverlayPopupBefore" value="true"/>
 	<item key="replaceBarOpen" value="false"/>
 	<list key="searchhistory">
+		<item value="systick"/>
+		<item value="debounce_state"/>
+		<item value="htim1"/>
+		<item value="encoder"/>
+		<item value="HAL_TIM_Encoder_Init(&amp;htim"/>
+		<item value="uart"/>
+		<item value="acc"/>
+		<item value="acti"/>
 		<item value="lineSensor5_pin"/>
 		<item value="HAL_NVIC"/>
-		<item value="uart"/>
 		<item value="disable"/>
 		<item value="middle"/>
 		<item value="locked_o"/>
 		<item value="//"/>
 		<item value="slow"/>
-		<item value="locked_on"/>
-		<item value="activa"/>
-		<item value="hello"/>
-		<item value="float"/>
-		<item value="delay"/>
-		<item value="printf"/>
-		<item value="set_dir_motor"/>
 	</list>
 </section>
