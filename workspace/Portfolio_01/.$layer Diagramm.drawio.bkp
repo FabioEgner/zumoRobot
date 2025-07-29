@@ -1,0 +1,34 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.0.3 Chrome/130.0.6723.137 Electron/33.2.1 Safari/537.36" version="26.0.3">
+  <diagram name="Seite-1" id="AR91EsKw5t-b7WXQQEnU">
+    <mxGraphModel dx="2004" dy="675" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-9" value="HAL LAYER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;" vertex="1" parent="1">
+          <mxGeometry x="-320" y="380" width="840" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-8" value="HAL LAYER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;" vertex="1" parent="1">
+          <mxGeometry x="-320" y="480" width="840" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-2" value="drive_logic" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="400" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-3" value="main" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="300" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-5" value="line_detection" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="400" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-6" value="prox_sensors" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="500" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-7" value="stopwatch" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-80" y="500" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SWPOV3VnIq7SJ-9k5kj6-1" value="motor_control" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="500" width="160" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,86 @@
+/*
+ * line_detection.c
+ *
+ *  Created on: Jul 4, 2025
+ *      Author: fabio
+ */
+#include "line_detection.h"
+#include "line_sensors.h"
+#include "stopwatch.h"
+#include "debugLogger.h"
+#include "stm32h7xx_hal.h"
+
+/*
+ *****sensor timings*****
+ * left line sensor  	= 45 us
+ * right line sensor  	= 52 us
+ * no line left			= 86 us
+ * no line right		= 78 us
+*/
+void calbirate_line_sensor()
+{
+	//int detect_line_ = 1;
+	set_line_sensor_output(LINE_SENSOR_RIGHT);
+
+	set_line_sensor_input(LINE_SENSOR_RIGHT);
+	//HAL_Delay(500);
+
+/*	while(detect_line_ == 1)
+	{
+		detect_line_ = read_line_sensor(LINE_SENSOR_LEFT);
+	}
+*/
+}
+
+void change_line_sensor_state()
+{
+	reset_stopwatch();
+	set_line_sensor_output(LINE_SENSOR_LEFT);
+	set_line_sensor_output(LINE_SENSOR_LEFT_MIDDLE);
+	set_line_sensor_output(LINE_SENSOR_RIGHT_MIDDLE);
+	set_line_sensor_output(LINE_SENSOR_RIGHT);
+	HAL_Delay(1);
+	start_timer(LINE_SENSOR5);
+	set_line_sensor_input(LINE_SENSOR_LEFT);
+	start_timer(LINE_SENSOR4);
+	set_line_sensor_input(LINE_SENSOR_LEFT_MIDDLE);
+	start_timer(LINE_SENSOR2);
+	set_line_sensor_input(LINE_SENSOR_RIGHT_MIDDLE);
+	start_timer(LINE_SENSOR1);
+	set_line_sensor_input(LINE_SENSOR_RIGHT);
+}
+bool check_sens_discharge(timer_job LINE_SENSORX)
+{
+	if(get_time_elapsed(LINE_SENSORX) < 60)
+	{
+		return true;
+	}
+	return false;
+}
+line_position set_line_pos()
+{
+	line_position line = NO_LINE;
+	time_delay_until_timer(LINE_SENSOR5);
+	is_discharged_5 = check_sens_discharge(LINE_SENSOR5);
+	is_discharged_4 = check_sens_discharge(LINE_SENSOR4);
+	if(is_discharged_5 && is_discharged_4)
+	{
+		return line = LEFT_FRONT;
+	}
+	if(is_discharged_5)
+			{
+				line  = LEFT;
+			}
+			return line;
+	time_delay_until_timer(LINE_SENSOR1);
+	if(check_sens_discharge(LINE_SENSOR1))
+	{
+		if(check_sens_discharge(LINE_SENSOR2))
+				{
+					return line = RIGHT_FRONT;
+				}
+		return line = RIGHT;
+	}
+	return line;
+}
+

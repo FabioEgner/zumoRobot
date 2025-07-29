@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;Musashimaru/Core/Src/drive_logic.c&apos; to &apos;drive_control.c&apos;" description="Rename resource &apos;drive_logic.c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Src/drive_logic.c" name="drive_control.c" stamp="1752331910193" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;Musashimaru/Core/Inc/drive_logic.h&apos; to &apos;drive_control.h&apos;" description="Rename resource &apos;drive_logic.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Inc/drive_logic.h" name="drive_control.h" stamp="1752331929365" updateReferences="true"/>
+</session>

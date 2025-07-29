@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Delete resource &apos;Musashimaru/Core/Inc/line_detect.h&apos;" deleteContents="false" description="Delete resource &apos;Musashimaru/Core/Inc/line_detect.h&apos;" element1="/Musashimaru/Core/Inc/line_detect.h" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1751982400833"/>&#x0A;<refactoring comment="Delete resource &apos;Musashimaru/Core/Src/line_detect.c&apos;" deleteContents="false" description="Delete resource &apos;Musashimaru/Core/Src/line_detect.c&apos;" element1="/Musashimaru/Core/Src/line_detect.c" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1751982409165"/>
+</session>
