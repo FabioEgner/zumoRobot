@@ -10,27 +10,27 @@
 static int32_t start_time[4] = {0};
 static int32_t time_elapsed[4] = {0};
 
-void reset_stopwatch()
+void reset_clock()
 {
 	TIM2->CNT = 0;
 }
 
-void init_stopwatch()
+void init_clock()
 {
-	reset_stopwatch();
+	reset_clock();
 }
 
-void reset_timer(Discharge_timer timer)
+void reset_stopwatch(Discharge_timer timer)
 {
 	start_time[timer] = 0;
 }
 
-void start_timer(Discharge_timer timer)
+void start_stopwatch(Discharge_timer timer)
 {
 	start_time[timer] = TIM2->CNT;
 }
 
-void set_time_elapsed(Discharge_timer timer)
+void set_stopwatch(Discharge_timer timer)
 {
 	time_elapsed[timer] = (TIM2->CNT - start_time[timer]);
 }
@@ -40,7 +40,7 @@ uint32_t get_time_elapsed(Discharge_timer timer)
 	return time_elapsed[timer];
 }
 
-void time_delay_until_timer(Discharge_timer timer) // makes sure timer was already written
+void delay_til_stopwatch_set(Discharge_timer timer) // makes sure timer was already written
 {
 	while((get_time_elapsed(timer)) == 0)
 	{

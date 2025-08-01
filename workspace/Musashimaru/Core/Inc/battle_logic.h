@@ -15,6 +15,6 @@
 #include "drive_control.h"
 #include "debugLogger.h"
 
-void start_match(Line_position pos, bool allow_start);
+void start_match(bool allow_start);
 
 #endif /* INC_BATTLE_LOGIC_H_ */

@@ -1,1 +1,253 @@
-2025-07-15 22:43:07,861 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2025-08-01 10:51:48,625 [INFO] Activator:176 - 
+
+
+2025-08-01 10:51:48,647 [INFO] Activator:177 - !SESSION log4j initialized
+2025-08-01 10:52:07,002 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2025-08-01 10:52:12,692 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554
+2025-08-01 10:52:12,731 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/mcu/
+2025-08-01 10:52:12,732 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/plugins/boardmanager/
+2025-08-01 10:52:12,733 [WARN] ApiDb:259 - Overriding images path with different value:  => C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/plugins/mcufinder/images/
+2025-08-01 10:52:12,751 [INFO] ApiDb:250 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/
+2025-08-01 10:52:12,754 [INFO] DbMcusAds:125 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/
+2025-08-01 10:52:12,761 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/cs/
+2025-08-01 10:52:13,072 [INFO] RulesReader:64 - Compatibility file has been processed (301 Rules)
+2025-08-01 10:52:13,258 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/mcu/
+2025-08-01 10:52:13,259 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/plugins/boardmanager/
+2025-08-01 10:52:13,259 [INFO] ApiDb:261 - Set plugin images path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/plugins/mcufinder/images/
+2025-08-01 10:52:13,260 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,260 [INFO] ApiDb:250 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/
+2025-08-01 10:52:13,261 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,262 [INFO] DbMcusAds:125 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/
+2025-08-01 10:52:13,262 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,262 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,262 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/cs/
+2025-08-01 10:52:13,435 [INFO] MainPanel:272 - HeapMemory: 268435456
+2025-08-01 10:52:13,673 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/mcu/
+2025-08-01 10:52:13,673 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/plugins/boardmanager/
+2025-08-01 10:52:13,673 [INFO] ApiDb:261 - Set plugin images path to: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\\db\/plugins/mcufinder/images/
+2025-08-01 10:52:13,673 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,673 [INFO] ApiDb:250 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/
+2025-08-01 10:52:13,673 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,673 [INFO] DbMcusAds:125 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/
+2025-08-01 10:52:13,673 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,673 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\fabio\.stmcufinder\plugins\mcufinder/ => C:\Users\fabio\.stmcufinder\plugins\mcufinder
+2025-08-01 10:52:13,673 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\fabio\.stmcufinder\plugins\mcufinder//mcu/cs/
+2025-08-01 10:52:13,719 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554
+2025-08-01 10:52:13,723 [INFO] PluginManage:196 - Search for loadable plugins [exclusion list=, ]
+2025-08-01 10:52:13,726 [INFO] PluginManage:310 - Check plugin analytics
+2025-08-01 10:52:14,205 [INFO] AnalyticsPlugin:253 - Accepted Software Licenses: 
+2025-08-01 10:52:14,205 [INFO] AnalyticsPlugin:255 - Accepted CMSIS Pack Licenses: 
+2025-08-01 10:52:14,206 [INFO] AnalyticsPlugin:257 - Accepted Firmware Licenses: 
+2025-08-01 10:52:14,218 [INFO] PluginManage:359 - Loaded plugin analytics (category:tool,tabindex:-1)
+2025-08-01 10:52:14,220 [INFO] PluginManage:310 - Check plugin cadmodel
+2025-08-01 10:52:14,259 [INFO] CADModel:105 - Init CAD model plugin
+2025-08-01 10:52:14,260 [INFO] PluginManage:359 - Loaded plugin cadmodel (category:power,tabindex:5)
+2025-08-01 10:52:14,261 [INFO] PluginManage:310 - Check plugin clock
+2025-08-01 10:52:14,319 [INFO] PluginManage:359 - Loaded plugin clock (category:base,tabindex:2)
+2025-08-01 10:52:14,320 [INFO] PluginManage:310 - Check plugin ddr
+2025-08-01 10:52:14,326 [INFO] PluginManage:359 - Loaded plugin ddr (category:tool,tabindex:6)
+2025-08-01 10:52:14,327 [INFO] PluginManage:310 - Check plugin filemanager
+2025-08-01 10:52:14,639 [INFO] PluginManage:359 - Loaded plugin filemanager (category:base,tabindex:10)
+2025-08-01 10:52:14,639 [INFO] PluginManage:310 - Check plugin ipmanager
+2025-08-01 10:52:14,654 [INFO] PluginManage:359 - Loaded plugin ipmanager (category:base,tabindex:5)
+2025-08-01 10:52:14,655 [INFO] PluginManage:310 - Check plugin lpbam
+2025-08-01 10:52:14,688 [INFO] PluginManage:359 - Loaded plugin lpbam (category:base,tabindex:0)
+2025-08-01 10:52:14,688 [INFO] PluginManage:310 - Check plugin memorymap
+2025-08-01 10:52:14,736 [INFO] PluginManage:359 - Loaded plugin memorymap (category:base,tabindex:4)
+2025-08-01 10:52:14,737 [INFO] PluginManage:310 - Check plugin pinoutandconfiguration
+2025-08-01 10:52:14,771 [INFO] PluginManage:359 - Loaded plugin pinoutandconfiguration (category:base,tabindex:1)
+2025-08-01 10:52:14,772 [INFO] PluginManage:310 - Check plugin pinoutconfig
+2025-08-01 10:52:14,975 [WARN] SupportedApi:132 - Cannot load RTOS API schema: s4s-elt-must-match.1: The content of 'definitions' must match (annotation?, (simpleType | complexType)?, (unique | key | keyref)*)). A problem was found starting at: attribute.
+2025-08-01 10:52:15,301 [INFO] PluginManage:359 - Loaded plugin pinoutconfig (category:base,tabindex:0)
+2025-08-01 10:52:15,302 [INFO] PluginManage:310 - Check plugin power
+2025-08-01 10:52:15,355 [INFO] PluginManage:359 - Loaded plugin power (category:power,tabindex:4)
+2025-08-01 10:52:15,355 [INFO] PluginManage:310 - Check plugin projectmanager
+2025-08-01 10:52:15,389 [INFO] PluginManage:359 - Loaded plugin projectmanager (category:projectmanager,tabindex:4)
+2025-08-01 10:52:15,389 [INFO] PluginManage:310 - Check plugin rif
+2025-08-01 10:52:15,444 [INFO] PluginManage:359 - Loaded plugin rif (category:base,tabindex:3)
+2025-08-01 10:52:15,445 [INFO] PluginManage:310 - Check plugin thirdparty
+2025-08-01 10:52:16,031 [WARN] IntegrityCheckThread:84 - waiting for thirdparty lock release [integrity check]
+2025-08-01 10:52:16,031 [INFO] IntegrityCheckThread:86 - entering critical section [integrity check]
+2025-08-01 10:52:16,032 [INFO] ThirdPartyUpdaterWithRetryManager:70 - Updater plugin not ready yet. [1/15]
+2025-08-01 10:52:16,033 [INFO] PluginManage:359 - Loaded plugin thirdparty (category:base,tabindex:-1)
+2025-08-01 10:52:16,033 [INFO] PluginManage:310 - Check plugin tools
+2025-08-01 10:52:16,158 [INFO] PluginManage:359 - Loaded plugin tools (category:base,tabindex:7)
+2025-08-01 10:52:16,158 [INFO] PluginManage:310 - Check plugin tutovideos
+2025-08-01 10:52:16,586 [INFO] PluginManage:359 - Loaded plugin tutovideos (category:base,tabindex:-1)
+2025-08-01 10:52:16,586 [INFO] PluginManage:310 - Check plugin updater
+2025-08-01 10:52:16,631 [INFO] PluginManage:359 - Loaded plugin updater (category:base,tabindex:12)
+2025-08-01 10:52:16,631 [INFO] PluginManage:310 - Check plugin userauth
+2025-08-01 10:52:16,638 [INFO] UserAuth:118 - Init User Auth plugin
+2025-08-01 10:52:16,640 [INFO] PluginManage:359 - Loaded plugin userauth (category:base,tabindex:14)
+2025-08-01 10:52:16,641 [INFO] PluginManage:283 - PluginManage : Loaded plugins [18]
+2025-08-01 10:52:17,148 [INFO] PinOutPanel:1589 - setPackage(No Configuration,No Configuration)
+2025-08-01 10:52:17,431 [INFO] CADModel:165 - CPN selected for project level
+2025-08-01 10:52:17,433 [INFO] CADModel:114 - Register for checkConnection events
+2025-08-01 10:52:17,504 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:17,505 [INFO] PluginManager:220 - loadIPPluginJar : add adc
+2025-08-01 10:52:17,669 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:17,669 [INFO] PluginManager:220 - loadIPPluginJar : add aes
+2025-08-01 10:52:17,846 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:17,846 [INFO] PluginManager:220 - loadIPPluginJar : add can
+2025-08-01 10:52:17,887 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:17,887 [INFO] PluginManager:220 - loadIPPluginJar : add comp
+2025-08-01 10:52:17,982 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:17,983 [INFO] PluginManager:220 - loadIPPluginJar : add cryp
+2025-08-01 10:52:18,016 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,023 [INFO] PluginManager:220 - loadIPPluginJar : add ddr_ctrl_phy
+2025-08-01 10:52:18,131 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,131 [INFO] PluginManager:220 - loadIPPluginJar : add dfsdm
+2025-08-01 10:52:18,183 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,184 [INFO] PluginManager:220 - loadIPPluginJar : add dma
+2025-08-01 10:52:18,264 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,265 [INFO] PluginManager:220 - loadIPPluginJar : add dma3
+2025-08-01 10:52:18,461 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,461 [INFO] PluginManager:220 - loadIPPluginJar : add extmemmanager
+2025-08-01 10:52:18,496 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,497 [INFO] PluginManager:220 - loadIPPluginJar : add fatfs
+2025-08-01 10:52:18,635 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,636 [INFO] PluginManager:220 - loadIPPluginJar : add fmc
+2025-08-01 10:52:18,676 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,676 [INFO] PluginManager:220 - loadIPPluginJar : add freertos
+2025-08-01 10:52:18,706 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,706 [INFO] PluginManager:220 - loadIPPluginJar : add genericplugin
+2025-08-01 10:52:18,958 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:18,959 [INFO] PluginManager:220 - loadIPPluginJar : add gfxmmu
+2025-08-01 10:52:19,048 [INFO] ThirdPartyUpdaterWithRetryManager:70 - Updater plugin not ready yet. [2/15]
+2025-08-01 10:52:19,210 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,210 [INFO] PluginManager:220 - loadIPPluginJar : add gic
+2025-08-01 10:52:19,246 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,246 [INFO] PluginManager:220 - loadIPPluginJar : add gpio
+2025-08-01 10:52:19,413 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,413 [INFO] PluginManager:220 - loadIPPluginJar : add gtzc
+2025-08-01 10:52:19,492 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,492 [INFO] PluginManager:220 - loadIPPluginJar : add hash
+2025-08-01 10:52:19,593 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,593 [INFO] PluginManager:220 - loadIPPluginJar : add i2c
+2025-08-01 10:52:19,674 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,675 [INFO] PluginManager:220 - loadIPPluginJar : add i2s
+2025-08-01 10:52:19,728 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,728 [INFO] PluginManager:220 - loadIPPluginJar : add i3c
+2025-08-01 10:52:19,931 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:19,931 [INFO] PluginManager:220 - loadIPPluginJar : add ipddr
+2025-08-01 10:52:20,097 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,097 [INFO] PluginManager:220 - loadIPPluginJar : add linkedlist
+2025-08-01 10:52:20,173 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,173 [INFO] PluginManager:220 - loadIPPluginJar : add lorawan
+2025-08-01 10:52:20,254 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,254 [INFO] PluginManager:220 - loadIPPluginJar : add ltdc
+2025-08-01 10:52:20,285 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,285 [INFO] PluginManager:220 - loadIPPluginJar : add mdma
+2025-08-01 10:52:20,309 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,310 [INFO] PluginManager:220 - loadIPPluginJar : add nvic
+2025-08-01 10:52:20,411 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,411 [INFO] PluginManager:220 - loadIPPluginJar : add opamp
+2025-08-01 10:52:20,538 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,538 [INFO] PluginManager:220 - loadIPPluginJar : add openamp
+2025-08-01 10:52:20,633 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,633 [INFO] PluginManager:220 - loadIPPluginJar : add pdm2pcm
+2025-08-01 10:52:20,668 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,673 [INFO] PluginManager:220 - loadIPPluginJar : add plateformsettings
+2025-08-01 10:52:20,703 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,703 [INFO] PluginManager:220 - loadIPPluginJar : add quadspi
+2025-08-01 10:52:20,741 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,743 [INFO] PluginManager:220 - loadIPPluginJar : add radio
+2025-08-01 10:52:20,778 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,779 [INFO] PluginManager:220 - loadIPPluginJar : add resmgrutility
+2025-08-01 10:52:20,870 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,870 [INFO] PluginManager:220 - loadIPPluginJar : add sai
+2025-08-01 10:52:20,925 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:20,925 [INFO] PluginManager:220 - loadIPPluginJar : add spi
+2025-08-01 10:52:21,039 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,040 [INFO] PluginManager:220 - loadIPPluginJar : add stm32_wpan
+2025-08-01 10:52:21,107 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,107 [INFO] PluginManager:220 - loadIPPluginJar : add tim
+2025-08-01 10:52:21,221 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,221 [INFO] PluginManager:220 - loadIPPluginJar : add touchsensing
+2025-08-01 10:52:21,251 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,252 [INFO] PluginManager:220 - loadIPPluginJar : add tracer_emb
+2025-08-01 10:52:21,282 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,283 [INFO] PluginManager:220 - loadIPPluginJar : add ts
+2025-08-01 10:52:21,311 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,311 [INFO] PluginManager:220 - loadIPPluginJar : add tsc
+2025-08-01 10:52:21,340 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,340 [INFO] PluginManager:220 - loadIPPluginJar : add ucpd
+2025-08-01 10:52:21,453 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,453 [INFO] PluginManager:220 - loadIPPluginJar : add usart
+2025-08-01 10:52:21,521 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-08-01 10:52:21,521 [INFO] PluginManager:220 - loadIPPluginJar : add usbx
+2025-08-01 10:52:21,736 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:21,803 [INFO] RulesReader:64 - Compatibility file has been processed (301 Rules)
+2025-08-01 10:52:21,820 [INFO] RulesReader:64 - Compatibility file has been processed (301 Rules)
+2025-08-01 10:52:21,834 [INFO] CADModel:165 - CPN selected for project level
+2025-08-01 10:52:21,834 [INFO] CADModel:114 - Register for checkConnection events
+2025-08-01 10:52:21,834 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:21,834 [ERROR] CADModel:125 - Updater not yet initialized, retry later 
+2025-08-01 10:52:22,051 [INFO] ThirdPartyUpdaterWithRetryManager:70 - Updater plugin not ready yet. [3/15]
+2025-08-01 10:52:22,137 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,140 [INFO] CADModel:165 - CPN selected for project level
+2025-08-01 10:52:22,140 [INFO] CADModel:114 - Register for checkConnection events
+2025-08-01 10:52:22,140 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,141 [ERROR] CADModel:125 - Updater not yet initialized, retry later 
+2025-08-01 10:52:22,147 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,351 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,371 [INFO] DbMcusAds:53 - JSON generation date=Wed May 07 11:07:55 CEST 2025 (1746608875484)
+2025-08-01 10:52:22,371 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,449 [WARN] DetailPanel:346 - Failed to get advertising image, set to default
+2025-08-01 10:52:22,832 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,837 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,837 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,837 [WARN] DetailPanel:346 - Failed to get advertising image, set to default
+2025-08-01 10:52:22,839 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:22,951 [ERROR] Updater:1198 - MainUpdater not yet initialized. External WinMGr cannot be set.
+2025-08-01 10:52:22,964 [INFO] Updater:1134 - Updater Version found : 6.14.0
+2025-08-01 10:52:22,997 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554
+2025-08-01 10:52:24,650 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] Aug 01, 2025 10:52:24 AM java.util.prefs.WindowsPreferences <init>
+2025-08-01 10:52:24,655 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] WARNING: Could not open/create prefs root node Software\JavaSoft\Prefs at root 0xffffffff80000002. Windows RegCreateKeyEx(...) returned error code 5.
+2025-08-01 10:52:24,656 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2025-08-01 10:52:25,064 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-08-01 10:52:25,064 [ERROR] IntegrityCheckThread:130 - Cannot retrieve database content from updater: error 21
+2025-08-01 10:52:25,065 [INFO] ThirdParty:978 - Integrity check success = false
+2025-08-01 10:52:25,065 [INFO] IntegrityCheckThread:100 - exiting critical section [integrity check]
+2025-08-01 10:52:25,065 [INFO] IntegrityCheckThread:103 - End integrity checks thread
+2025-08-01 10:52:25,273 [INFO] MainUpdater:2872 - connection check result : 10
+2025-08-01 10:52:25,274 [INFO] MainUpdater:289 - Updater Check For Update Now.
+2025-08-01 10:52:25,274 [INFO] MicroXplorer:498 - Change Database Version : DB.6.0.140
+2025-08-01 10:52:25,304 [INFO] McuFinderGlobals:63 - Set McuFinder mode to 2 (CubeIDE integrated)
+2025-08-01 10:52:25,314 [INFO] UserAuth:486 - Internet connection configuration mode: 1
+2025-08-01 10:52:25,362 [INFO] JxBrowserEngine:152 - Initiate JxBrowser Engine with user profile folder
+2025-08-01 10:52:25,630 [INFO] CheckServerUpdateThread:120 - End of CheckServer Thread
+2025-08-01 10:52:26,792 [INFO] WebApp:169 - Instantiating new browser for Auth
+2025-08-01 10:52:28,236 [INFO] WebApp:463 - Apply proxy settings
+2025-08-01 10:52:28,237 [INFO] WebApp:548 - Chromium requires no authentication
+2025-08-01 10:52:28,260 [INFO] WebApp:491 - Direct internet connection detected
+2025-08-01 10:52:28,330 [INFO] WebApp:894 - Register for checkConnection events
+2025-08-01 10:52:28,330 [INFO] WebApp:463 - Apply proxy settings
+2025-08-01 10:52:28,330 [INFO] WebApp:548 - Chromium requires no authentication
+2025-08-01 10:52:28,332 [INFO] WebApp:491 - Direct internet connection detected
+2025-08-01 10:52:28,484 [INFO] WebApp:191 - Connection restablished
+2025-08-01 10:52:28,853 [INFO] WebApp:225 - Starting web application
+2025-08-01 10:52:28,854 [INFO] WebApp:593 - Web application path used C:\ST\STM32CubeIDE_1.16.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.14.0.202502271554\db\plugins\mcufinder\reactClient1\index.html
+2025-08-01 10:52:29,556 [INFO] UserAuth:486 - Internet connection configuration mode: 1
+2025-08-01 12:35:09,372 [INFO] WebApp:194 - Connection lost
+2025-08-01 12:35:09,558 [INFO] WebApp:191 - Connection restablished
+2025-08-01 12:36:08,668 [INFO] WebApp:194 - Connection lost
+2025-08-01 12:36:08,807 [INFO] WebApp:191 - Connection restablished
+2025-08-01 12:36:23,862 [INFO] WebApp:194 - Connection lost
+2025-08-01 12:36:24,770 [INFO] WebApp:191 - Connection restablished
+2025-08-01 12:36:27,741 [INFO] WebApp:194 - Connection lost
+2025-08-01 12:36:27,879 [INFO] WebApp:191 - Connection restablished
+2025-08-01 12:36:32,966 [INFO] WebApp:194 - Connection lost
+2025-08-01 12:36:33,077 [INFO] WebApp:191 - Connection restablished
+2025-08-01 12:36:51,853 [INFO] WebApp:194 - Connection lost
+2025-08-01 12:36:51,984 [INFO] WebApp:191 - Connection restablished
+2025-08-01 12:37:33,224 [INFO] WebApp:194 - Connection lost
+2025-08-01 12:37:33,364 [INFO] WebApp:191 - Connection restablished
+2025-08-01 13:33:14,896 [INFO] WebApp:194 - Connection lost
+2025-08-01 13:33:15,009 [INFO] WebApp:191 - Connection restablished
+2025-08-01 13:33:19,781 [INFO] WebApp:194 - Connection lost
+2025-08-01 13:33:19,893 [INFO] WebApp:191 - Connection restablished
+2025-08-01 13:33:22,889 [INFO] WebApp:194 - Connection lost
+2025-08-01 13:33:22,999 [INFO] WebApp:191 - Connection restablished
+2025-08-01 13:34:57,876 [INFO] WebApp:194 - Connection lost
+2025-08-01 13:34:58,018 [INFO] WebApp:191 - Connection restablished

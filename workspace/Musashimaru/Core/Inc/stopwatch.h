@@ -18,11 +18,11 @@ typedef enum
 	LINE_SENSOR5,
 }Discharge_timer;
 
-void reset_timer(Discharge_timer timer);
-void init_stopwatch();
-void start_timer(Discharge_timer timer);
-void set_time_elapsed(Discharge_timer timer);
+void reset_stopwatch(Discharge_timer timer);
+void init_clock();
+void start_stopwatch(Discharge_timer timer);
+void set_stopwatch(Discharge_timer timer);
 uint32_t get_time_elapsed(Discharge_timer timer);
-void time_delay_until_timer(Discharge_timer timer);
+void delay_til_stopwatch_set(Discharge_timer timer);
 
 #endif /* INC_STOPWATCH_H_ */

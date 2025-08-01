@@ -123,7 +123,8 @@ int main(void)
   MX_TIM8_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  activate_logger();
+  // activate to log through uart
+  //activate_logger();
   log_uart("\n Start Logging through uart!\r\n");
   HAL_TIM_Base_Start(&htim2);
   HAL_TIM_PWM_Start(&htim15, TIM_CHANNEL_1);
@@ -132,11 +133,10 @@ int main(void)
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2);
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_3);
-  init_stopwatch();
+  init_clock();
   init_motor();
   init_prox_sensor();
   init_line_emitter();
-  Line_position line_pos = NO_LINE;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -153,9 +153,7 @@ int main(void)
 */
   while (1)
   {
-	  change_line_sensor_state();
-	  line_pos = set_line_pos();
-	  start_match(line_pos, allow_start_btn);
+	  start_match(allow_start_btn);
 	  if(!allow_start_btn)
 	  {
 		  HAL_Delay(10);
@@ -756,22 +754,22 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) // maybe set buttons to falling e
 
 	if(GPIO_Pin == LineSensor1_Pin)
 	{
-		set_time_elapsed(LINE_SENSOR1);
+		set_stopwatch(LINE_SENSOR1);
 	}
 
 	if(GPIO_Pin == LineSensor2_Pin)
 	{
-		set_time_elapsed(LINE_SENSOR2);
+		set_stopwatch(LINE_SENSOR2);
 	}
 
 	if(GPIO_Pin == LineSensor4_Pin)
 	{
-		set_time_elapsed(LINE_SENSOR4);
+		set_stopwatch(LINE_SENSOR4);
 	}
 
 	if(GPIO_Pin == LineSensor5_Pin)
 	{
-		set_time_elapsed(LINE_SENSOR5);
+		set_stopwatch(LINE_SENSOR5);
 	}
 
 	if(GPIO_Pin == GPIO_PIN_0)

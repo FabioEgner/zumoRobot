@@ -34,19 +34,19 @@ void calbirate_line_sensor()
 
 void change_line_sensor_state()
 {
-	reset_stopwatch();
+	reset_clock();
 	set_line_sensor_output(LINE_SENSOR_LEFT);
 	set_line_sensor_output(LINE_SENSOR_LEFT_MIDDLE);
 	set_line_sensor_output(LINE_SENSOR_RIGHT_MIDDLE);
 	set_line_sensor_output(LINE_SENSOR_RIGHT);
 	HAL_Delay(1);
-	start_timer(LINE_SENSOR5);
+	start_stopwatch(LINE_SENSOR5);
 	set_line_sensor_input(LINE_SENSOR_LEFT);
-	start_timer(LINE_SENSOR4);
+	start_stopwatch(LINE_SENSOR4);
 	set_line_sensor_input(LINE_SENSOR_LEFT_MIDDLE);
-	start_timer(LINE_SENSOR2);
+	start_stopwatch(LINE_SENSOR2);
 	set_line_sensor_input(LINE_SENSOR_RIGHT_MIDDLE);
-	start_timer(LINE_SENSOR1);
+	start_stopwatch(LINE_SENSOR1);
 	set_line_sensor_input(LINE_SENSOR_RIGHT);
 }
 
@@ -98,18 +98,13 @@ void check_right_side_for_line()
 Line_position set_line_pos()
 {
 	line = NO_LINE;
-	time_delay_until_timer(LINE_SENSOR5); // if necessary wait until the timers have been written by interupt
-	for(int i = 0; i < 4; i++)
-	{
-		uint32_t elapsedtime = get_time_elapsed(i);
-		log_uart("timer[%d]: %d us \r\n", i, elapsedtime);
-	}
+	delay_til_stopwatch_set(LINE_SENSOR5); // if necessary wait until the timers have been written by interupt
 	check_left_side_for_line();
 	if(line != NO_LINE)
 	{
 		return line;
 	}
-	time_delay_until_timer(LINE_SENSOR1);
+	delay_til_stopwatch_set(LINE_SENSOR1);
 	check_right_side_for_line();
 	return line;
 }

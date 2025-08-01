@@ -8,7 +8,7 @@
 #include "motor_control.h"
 #include "debugLogger.h"
 
-
+void fast_driving();
 void slow_driving();
 void stop_driving();
 void drive_forward();
