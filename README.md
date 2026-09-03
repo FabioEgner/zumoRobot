@@ -1,5 +1,5 @@
 # zumoRobot
-A project to automate control of a [zumo robot](https://www.pololu.com/docs/0J63)
+A project to automate control of a STM32 based [zumo robot](https://www.pololu.com/docs/0J63)
 
 ## Programm Struktur
 Um die Module übersichtlich zu halten und nicht in einem Modul alles zu tun, wurden die Module in Layer aufgeteilt.
